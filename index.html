@@ -139,8 +139,9 @@ function pts(f,a,b,X,Y){const n=80,o=[];for(let k=0;k<=n;k++){const t=a+(b-a)*k/
 const draw=t=>{now=t;const v=fv(0,100,.08,t),p=1200*t;$('hTot').textContent=usd(v);$('hPut').textContent=usd(p);$('hGro').textContent=usd(Math.max(0,v-p));$('hYr').textContent=Math.round(t);$('hR').value=t;
 let s=`<line x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="#5f9f84"/>`;
 if(t>0){s+=`<path fill="#ffc93c" d="M0 ${B}L${pts(z=>fv(0,100,.08,z),0,t,X,Y)}L${X(t)} ${B}Z"/><path fill="#7fc8a5" d="M0 ${B}L${X(t)} ${Y(p)}L${X(t)} ${B}Z"/><circle cx="${X(t)}" cy="${Y(v)}" r="9" fill="#fff"/>`}
-for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="${B+21}" fill="#d6ebe0" font-size="${W<500?13:16}" text-anchor="${y==0?'start':y==T?'end':'middle'}">Year ${y}</text>`;$('hero').innerHTML=s};
-const size=()=>{W=box.clientWidth;B=box.clientHeight-28;$('hero').setAttribute('viewBox',`0 0 ${W} ${B+28}`);draw(now)};size();new ResizeObserver(size).observe(box);
+for(let y=0;y<=T;y++)s+=`<line x1="${X(y)}" x2="${X(y)}" y1="${B}" y2="${B+(y%10?5:9)}" stroke="#d6ebe0" stroke-width="${y%10?1:2}"/>`;
+for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="${B+25}" fill="#d6ebe0" font-size="${W<500?13:16}" text-anchor="${y==0?'start':y==T?'end':'middle'}">Year ${y}</text>`;$('hero').innerHTML=s};
+const size=()=>{W=box.clientWidth;B=box.clientHeight-32;$('hero').setAttribute('viewBox',`0 0 ${W} ${B+32}`);draw(now)};size();new ResizeObserver(size).observe(box);
 const stop=player($('hPlay'),draw,T,6500,$('hero'));$('hR').oninput=e=>{stop();draw(+e.target.value)}}
 // Dots
 {const R=[4,8,12];$('tri').innerHTML=R.map(r=>`<div><h3>${r}% a year</h3><div class="dots" id="d${r}"></div><div class="big" id="v${r}"></div></div>`).join('');
