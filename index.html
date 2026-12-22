@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beat-SP: see what your money can become</title>
+<meta name="description" content="Beat-SP helps the next generation save, invest and build long-term wealth. Watch compound interest work, find the return your goal needs, then explore stock data.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b5d3f'/><path d='M6 24C16 24 22 18 26 7' stroke='%23ffc93c' stroke-width='4' fill='none' stroke-linecap='round'/></svg>">
+<style>
+:root{color-scheme:light;--ink:#11261d;--mut:#50645a;--bg:#fff;--soft:#eef6f1;--line:#d5e3da;--put:#0b5d3f;--grow:#ffc93c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--put)}
+:focus-visible{outline:3px solid var(--grow);outline-offset:3px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{text-decoration:underline}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.03em;margin:0 0 16px;max-width:15ch;text-wrap:balance}
+h2{font-size:clamp(27px,3.8vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:21px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 14px;max-width:64ch}
+.mut{color:var(--mut)}.small{font-size:14px}
+section{padding:64px 0}
+.soft{background:var(--soft)}
+.hero{background:var(--put);color:#fff;padding:56px 0 48px}
+.hero p{color:#d6ebe0}
+.stage{margin-top:28px}
+.nums{display:flex;gap:14px 44px;flex-wrap:wrap;margin-bottom:12px}
+.nums b{display:block;font-size:clamp(26px,4vw,40px);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nums span{font-size:14px;display:flex;align-items:center;gap:7px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.ctl{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.ctl label{flex:1;min-width:200px;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--grow);height:28px;display:block}
+button,.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:11px 20px;background:var(--grow);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{filter:brightness(.95)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:26px 0 8px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;aspect-ratio:10/6;margin:12px 0;align-content:end}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--grow);border:2px solid #d99f00;animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+.dots i:first-child{background:var(--put);border-color:var(--put)}
+@keyframes pop{from{transform:scale(0)}}
+.big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:24px}
+.calc label{display:block;font-weight:600;margin-bottom:12px}
+.calc output{float:right;font-variant-numeric:tabular-nums}
+.calc input{accent-color:var(--put)}
+.ans{background:var(--put);color:#fff;border-radius:18px;padding:30px}
+.ans .r{font-size:clamp(48px,8vw,76px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.pages{border-top:1px solid var(--line);margin-top:24px}
+.pages a{display:grid;grid-template-columns:120px 1fr auto;gap:26px;align-items:center;padding:24px 8px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.pages a:hover{background:var(--soft)}
+.pages p{margin:0;color:var(--mut)}
+.pages .go{font-weight:700;color:var(--put);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:14px;color:var(--mut)}
+footer p{max-width:90ch}
+@media(max-width:760px){section{padding:46px 0}svg text{font-size:36px;transform:translateY(16px)}#hero,#race{margin-bottom:22px}.tri{grid-template-columns:1fr}.dots{grid-template-columns:repeat(15,1fr);aspect-ratio:auto;min-height:60px}.calc{grid-template-columns:1fr;gap:24px}.pages a{grid-template-columns:72px 1fr;gap:16px}.pages .go{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="./">Beat-SP</a>
+<nav aria-label="Main"><a href="#compounding">Compounding</a><a href="#goal">Your goal</a><a href="#stocks">Stock data</a></nav></div></header>
+<main>
+<div class="hero"><div class="w">
+<h1>Small money, given time, gets big.</h1>
+<p>Save $100 a month and earn 8% a year. At first, almost everything you have is money you put in. Then growth starts earning its own growth.</p>
+<div class="stage">
+<div class="nums" aria-live="off">
+<div><b id="hTot">$322,108</b><span><span style="display:block">Total after <i id="hYr" style="font-style:normal">40</i> years</span></span></div>
+<div><b id="hPut">$48,000</b><span><i class="sw" style="background:#7fc8a5"></i>You put in</span></div>
+<div><b id="hGro">$274,108</b><span><i class="sw" style="background:#ffc93c"></i>Growth added</span></div>
+</div>
+<svg id="hero" viewBox="0 0 1000 330" role="img" aria-label="Chart: $100 a month at 8% a year grows to about $322,000 over 40 years, of which $48,000 is money put in."></svg>
+<div class="ctl"><button id="hPlay">Replay</button><label>Drag through the years<input id="hR" type="range" min="0" max="40" step="0.1" value="40"></label></div>
+</div></div></div>
+
+<section id="compounding"><div class="w">
+<h2>A few extra percent changes everything</h2>
+<p class="mut">Each circle is $1,000. Everyone starts with one, adds nothing, and waits. Only the yearly return differs.</p>
+<div class="tri" id="tri"></div>
+<div class="ctl"><button id="dPlay">Replay</button><span class="big">Year <span id="dYr">36</span></span></div>
+<p class="small mut" style="margin-top:16px"><b>A shortcut to remember:</b> divide 72 by the yearly return to estimate how many years money takes to double. At 8%, that's about 9 years. Higher returns usually come with bigger drops along the way.</p>
+</div></section>
+
+<section class="soft"><div class="w">
+<h2>Starting early can beat saving more</h2>
+<p class="mut">Both invest $200 a month at 8% a year. Maya starts at 22 and stops adding at 32. Leo starts at 32 and keeps going until 62.</p>
+<div class="nums" style="margin-top:22px">
+<div><b id="mV"></b><span><i class="sw" style="background:#d99f00"></i>Maya, who put in $24,000</span></div>
+<div><b id="lV"></b><span><i class="sw" style="background:#0b5d3f"></i>Leo, who put in $72,000</span></div>
+<div><b id="rA"></b><span>Their age</span></div></div>
+<svg id="race" viewBox="0 0 1000 320" role="img" aria-label="Chart: by age 62 Maya, who invested for ten years from age 22, has more than Leo, who invested for thirty years from age 32."></svg>
+<div class="ctl"><button id="rPlay">Replay</button></div>
+</div></section>
+
+<section id="goal"><div class="w">
+<h2>What return does your goal need?</h2>
+<p class="mut">Set your plan. We'll work out the yearly growth rate (CAGR) that would get you there.</p>
+<div class="calc"><div>
+<label>Goal <output id="oG"></output><input id="iG" type="range" min="10000" max="1000000" step="10000" value="250000"></label>
+<label>Starting with <output id="oS"></output><input id="iS" type="range" min="0" max="50000" step="500" value="1000"></label>
+<label>Adding each month <output id="oM"></output><input id="iM" type="range" min="0" max="2000" step="25" value="250"></label>
+<label>Years to grow <output id="oY"></output><input id="iY" type="range" min="1" max="45" step="1" value="25"></label>
+</div><div class="ans" aria-live="polite"><div>You'd need about</div><div class="r" id="need"></div><p id="needT"></p><a class="btn" href="stock-trend-metrics.html">Compare with stock CAGRs</a></div></div>
+</div></section>
+
+<section id="stocks" class="soft"><div class="w">
+<h2>Now look at real stocks</h2>
+<p class="mut">Take the return you need and see how stocks and funds have actually behaved. AI agents help prepare these pages after the US market closes.</p>
+<div class="pages">
+<a href="stock-trend-metrics.html"><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="#0b5d3f"><rect y="4" width="34" height="10" rx="3"/><rect y="27" width="34" height="10" rx="3"/><rect y="50" width="34" height="10" rx="3"/></g><g fill="#ffc93c"><rect x="44" y="4" width="72" height="10" rx="3"/><rect x="44" y="27" width="48" height="10" rx="3"/><rect x="44" y="50" width="27" height="10" rx="3"/></g></svg><div><h3>Stock trend metrics</h3><p>Sort by 3, 5 and 10-year CAGR, forward P/E, PEGY and dividend yield. <span data-p="stock-trend-metrics"></span></p></div><span class="go">See metrics</span></a>
+<a href="stock-trend-graph.html"><svg viewBox="0 0 120 64" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 56 30 46 52 50 80 24 116 6" stroke="#d99f00"/><path d="M4 58 34 54 62 42 88 44 116 30" stroke="#0b5d3f"/></svg><div><h3>Stock growth chart</h3><p>Compare price growth over any range from one day to 20 years. <span data-p="stock-trend-graph"></span></p></div><span class="go">Open chart</span></a>
+<a href="stock-exit-rules.html"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M4 44 28 50 58 16 86 34 116 18" fill="none" stroke="#0b5d3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="50" r="8" fill="#ffc93c"/><circle cx="58" cy="16" r="8" fill="#c8452f"/></svg><div><h3>Entry and exit signals</h3><p>See which fixed rules each stock meets today, and why. <span data-p="stock-exit-rules"></span></p></div><span class="go">View signals</span></a>
+</div>
+<p class="small mut" style="margin-top:20px"><b>Before you pick by CAGR:</b> it describes the past. Stocks with the highest past growth can also fall the furthest, and few keep that pace for decades. Spreading money across many companies lowers the risk of one bad pick.</p>
+</div></section>
+</main>
+<footer><div class="w">
+<p><b>For education only, not investment advice.</b> The examples assume a steady return every year, with monthly deposits, and ignore taxes, fees and inflation. Real returns go up and down, and you can lose money. Past performance does not guarantee future results. Consider talking to a licensed professional before investing.</p>
+<p>Beat-SP is a startup helping younger people save, invest and build long-term wealth.</p>
+</div></footer>
+<script>
+const $=i=>document.getElementById(i),usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Value after y years: start s, m per month (end of month), effective yearly rate r
+function fv(s,m,r,y){const g=Math.pow(1+r,y),i=Math.pow(1+r,1/12)-1;return s*g+(Math.abs(i)<1e-9?m*12*y:m*(g-1)/i)}
+function player(btn,draw,max,ms,el){let id=0;const stop=()=>{cancelAnimationFrame(id)};
+ const play=()=>{stop();if(still)return draw(max);const t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/ms));draw(k*max);if(k<1)id=requestAnimationFrame(f)};id=requestAnimationFrame(f)};
+ btn.onclick=play;draw(max);
+ if(!still&&'IntersectionObserver'in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();play()}},{threshold:.35});o.observe(el)}return stop}
+function pts(f,a,b,X,Y){const n=80,o=[];for(let k=0;k<=n;k++){const t=a+(b-a)*k/n;o.push(X(t).toFixed(1)+' '+Y(f(t)).toFixed(1))}return o.join('L')}
+// Hero
+{const T=40,M=fv(0,100,.08,T),X=t=>t/T*1000,Y=v=>295-v/M*280;
+const draw=t=>{const v=fv(0,100,.08,t),p=1200*t;$('hTot').textContent=usd(v);$('hPut').textContent=usd(p);$('hGro').textContent=usd(Math.max(0,v-p));$('hYr').textContent=Math.round(t);$('hR').value=t;
+let s='<line x1="0" x2="1000" y1="295" y2="295" stroke="#5f9f84"/>';
+if(t>0){s+=`<path fill="#ffc93c" d="M0 295L${pts(z=>fv(0,100,.08,z),0,t,X,Y)}L${X(t)} 295Z"/><path fill="#7fc8a5" d="M0 295L${X(t)} ${Y(p)}L${X(t)} 295Z"/><circle cx="${X(t)}" cy="${Y(v)}" r="9" fill="#fff"/>`}
+for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="321" fill="#d6ebe0" font-size="18" text-anchor="${y==0?'start':y==T?'end':'middle'}">Year ${y}</text>`;$('hero').innerHTML=s};
+const stop=player($('hPlay'),draw,T,6500,$('hero'));$('hR').oninput=e=>{stop();draw(+e.target.value)}}
+// Dots
+{const R=[4,8,12];$('tri').innerHTML=R.map(r=>`<div><h3>${r}% a year</h3><div class="dots" id="d${r}"></div><div class="big" id="v${r}"></div></div>`).join('');
+const draw=t=>{$('dYr').textContent=Math.floor(t);for(const r of R){const v=1000*Math.pow(1+r/100,t),n=Math.max(1,Math.round(v/1000)),b=$('d'+r);while(b.children.length<n)b.appendChild(document.createElement('i'));while(b.children.length>n)b.lastChild.remove();$('v'+r).textContent=usd(v)}};
+player($('dPlay'),draw,36,7000,$('tri'))}
+// Race
+{const mya=a=>a<=32?fv(0,200,.08,a-22):fv(0,200,.08,10)*Math.pow(1.08,a-32),leo=a=>a<=32?0:fv(0,200,.08,a-32),X=a=>(a-22)/40*1000,Y=v=>285-v/mya(62)*270;
+const draw=t=>{const a=22+t;$('mV').textContent=usd(mya(a));$('lV').textContent=usd(leo(a));$('rA').textContent=Math.floor(a);
+let s='<line x1="0" x2="1000" y1="285" y2="285" stroke="#b5cbbf"/>';for(let y=22;y<=62;y+=10)s+=`<text x="${X(y)}" y="312" font-size="18" fill="#50645a" text-anchor="${y==22?'start':y==62?'end':'middle'}">Age ${y}</text>`;
+s+=`<g fill="none" stroke-width="6" stroke-linecap="round"><path stroke="#d99f00" d="M${pts(mya,22,a,X,Y)}"/>${a>32?`<path stroke="#0b5d3f" d="M${pts(leo,32,a,X,Y)}"/>`:''}</g><circle cx="${X(a)}" cy="${Y(mya(a))}" r="10" fill="#d99f00"/>${a>32?`<circle cx="${X(a)}" cy="${Y(leo(a))}" r="10" fill="#0b5d3f"/>`:''}`;$('race').innerHTML=s};
+player($('rPlay'),draw,40,6500,$('race'))}
+// Goal
+function calc(){const G=+$('iG').value,S=+$('iS').value,M=+$('iM').value,Yr=+$('iY').value;$('oG').textContent=usd(G);$('oS').textContent=usd(S);$('oM').textContent=usd(M);$('oY').textContent=Yr;
+let big,t;if(S+M*12*Yr>=G){big='0%';t='Your saving alone reaches this goal. Any growth is a bonus.'}
+else if(S+M===0){big='N/A';t='Add a starting amount or a monthly amount to begin.'}
+else if(fv(S,M,1,Yr)<G){big='100%+';t='That is not a realistic plan. Give it more years, add more each month, or lower the goal.'}
+else{let a=0,b=1;for(let k=0;k<60;k++){const c=(a+b)/2;fv(S,M,c,Yr)<G?a=c:b=c}big=(b*100).toFixed(1)+'%';
+t=b<=.05?'a year. A modest target. More time or saving means you can take less risk.':b<=.10?'a year. Around or below the US stock market\u2019s long-run average of roughly 10% before inflation, which included some very bad years.':b<=.15?'a year. Above the US stock market\u2019s long-run average. Possible, but far from certain. More time or saving would lower it.':'a year. Very few investments keep this up for long. Try more years or a bigger monthly amount first.'}
+$('need').textContent=big;$('needT').textContent=t}
+['iG','iS','iM','iY'].forEach(i=>$(i).oninput=calc);calc();
+fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(s=>document.querySelectorAll('[data-p]').forEach(e=>{const d=s[e.dataset.p];if(d)e.textContent='Updated '+new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'.'})).catch(()=>{});
+</script>
+</body></html>

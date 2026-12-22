@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><nav aria-label="Beat-SP" style="display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 20px;background:#0b5d3f;font:600 14px/1.4 system-ui,sans-serif"><a href="./" style="color:#fff;text-decoration:none">Beat-SP home</a><a href="stock-trend-metrics.html" style="color:#fff;text-decoration:none">Metrics</a><a href="stock-trend-graph.html" style="color:#fff;text-decoration:none">Growth chart</a><a href="stock-exit-rules.html" style="color:#fff;text-decoration:none">Signals</a></nav><title>Stock Trend Metrics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#86868b;--line:#e5e5ea;--gain:#248a3d;--loss:#d70015;--gray:#8E8E93;--hdr:#fafafa;}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:#2c2c2e;--gain:#30d158;--loss:#ff453a;--hdr:#161618;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;padding:20px 14px 40px;}
+.page{max-width:1180px;margin:0 auto}
+h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 4px;text-align:center}
+.hdr{color:var(--mut);font-size:13px;margin:0 0 16px;text-align:center}
+.card{background:var(--card);border-radius:14px;padding:14px;border:1px solid var(--line);margin-bottom:16px}
+.card h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:0 0 10px;font-weight:500;line-height:1.15}
+footer.disc{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);font-size:13px;line-height:1.5}
+footer.disc p{margin:0 0 10px}
+footer.disc b{color:var(--ink)}
+.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:920px;font-variant-numeric:tabular-nums;font-size:12.5px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle}
+th{font-weight:600;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.03em;background:var(--hdr);position:sticky;top:0}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:focus{outline:2px solid #0a84ff;outline-offset:-2px}
+th .arr{display:inline-block;width:10px;color:var(--ink);font-size:9px}
+td.sym,th.sym{text-align:left}
+.sym .t{font-weight:600;font-size:13px}
+.sym .n{color:var(--mut);font-size:11px;font-weight:400}
+.pill{display:inline-block;min-width:64px;text-align:center;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:500;color:#fff;font-variant-numeric:tabular-nums}
+.pill.up{background:#34C759}.pill.down{background:#FF3B30}.pill.flat{background:#8E8E93}
+.gain{color:var(--gain)}.loss{color:var(--loss)}
+.na{color:var(--mut)}
+.tlabels{font-weight:600;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.tsep{color:var(--mut);margin:0 1px}
+.legend{color:var(--mut);font-size:11.5px;margin:10px 2px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend svg{width:11px;height:11px}
+.decl ul{margin:0;padding-left:18px}
+.decl li{margin:0 0 8px;line-height:1.45;font-size:13.5px}
+.exp td,.exp th{text-align:left}
+.exp th.r,.exp td.r{text-align:right}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+</style>
+<div class="page">
+<h1>Stock Trend Metrics</h1>
+<p class="hdr">Prices as of Dec 21, 2026.</p>
+
+<div class="card">
+<div class="wrap">
+<table id="watch">
+<thead><tr id="hrow"></tr></thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+<div class="legend">
+<span><svg viewBox="0 0 12 12"><polygon fill="#34C759" points="6,0.5 7.5,4.2 11.5,4.4 8.4,6.9 9.5,10.9 6,8.7 2.5,10.9 3.6,6.9 0.5,4.4 4.5,4.2"/></svg>green = positive over that window</span>
+<span><svg viewBox="0 0 12 12"><polygon fill="#FF3B30" points="6,0.5 7.5,4.2 11.5,4.4 8.4,6.9 9.5,10.9 6,8.7 2.5,10.9 3.6,6.9 0.5,4.4 4.5,4.2"/></svg>red = negative</span>
+<span><svg viewBox="0 0 12 12"><polygon fill="#8E8E93" points="6,0.5 7.5,4.2 11.5,4.4 8.4,6.9 9.5,10.9 6,8.7 2.5,10.9 3.6,6.9 0.5,4.4 4.5,4.2"/></svg>gray = flat or history too short</span>
+<span>Trend reads 1M-3M-6M-YTD left to right. Click the Trend header to sort by score (all green highest, all red lowest).</span>
+</div>
+</div>
+
+<div class="card exp">
+<h2>Fund expense ratios</h2>
+<div class="wrap">
+<table style="min-width:520px">
+<thead><tr><th class="sym">Fund</th><th class="r">Net expense ratio</th></tr></thead>
+<tbody id="exp"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card decl" id="decl">
+<h2>Decliners &gt; 2%</h2>
+<ul>
+<li><b>ANT</b> — Index-driven "sell-the-news" move: shares fell 4.2% in their first session in the Nasdaq-100, which Anthropic joined in Nasdaq's annual reshuffle (replacing CoreWeave). Index funds had already bought more than $12 billion of shares by the prior Friday's close, when the stock rose nearly 13%. No earnings report or company-specific news was cited.</li>
+</ul>
+</div>
+<footer class="disc">
+<p><b>Not investment advice.</b> Signals and figures on this page come from fixed, mechanical rules and simplified model outputs applied to public market data; they are not a recommendation to buy, sell or hold any security. The author may hold positions in securities shown.</p>
+<p><b>About this page.</b> Daily moves, trend labels and PEGY ratios are produced automatically by the rules described in this page, leveraging AI. They do not consider your goals, finances or risk tolerance and are not personalized advice. Do your own research or consult a licensed professional before making any investment decision.</p>
+<p><b>Data.</b> Prices and price history are end-of-day figures from Yahoo Finance and may be delayed, incomplete or inaccurate. Other figures come from public company reports and news coverage, summarized in our own words. Analyst ratings and price targets are not shown. Company names and tickers are used only to identify the securities; no affiliation or endorsement is implied.</p>
+<p>Provided as is, with no warranty. Past performance does not guarantee future results.</p>
+</footer>
+</div>
+
+<script>
+const COLS=[
+ {k:"sym",label:"Symbol",sort:false},
+ {k:"daily",label:"Daily %",sort:true,num:true},
+ {k:"price",label:"Price",sort:true,num:true},
+ {k:"trend",label:"Trend",sort:true,num:true},
+ {k:"ytd",label:"YTD %",sort:true,num:true},
+ {k:"y1",label:"1yr %",sort:true,num:true},
+ {k:"c3",label:"3yr CAGR",sort:true,num:true},
+ {k:"c5",label:"5yr CAGR",sort:true,num:true},
+ {k:"c10",label:"10yr CAGR",sort:true,num:true},
+ {k:"fpe",label:"Forward P/E",sort:true,num:true},
+ {k:"pegy",label:"PEGY",sort:true,num:true},
+ {k:"dy",label:"Div Yield",sort:true,num:true}
+];
+// [symbol, name, kind, daily%, price, 1M, 3M, 6M, YTD, 1yr, 3yr CAGR, 5yr CAGR, 10yr CAGR, fwd P/E, PEGY, div yield%]
+const ROWS=[
+["VGT","Vanguard Information Technology","Fund",0.38,109.47,12.2,-12.7,-8.9,16.7,16.4,22.5,14.5,22.9,null,null,0.44],
+["FTEC","Fidelity MSCI Information Technology","Fund",0.37,260.82,11.8,-12.9,-9.2,16.5,16.1,22.5,14.7,22.6,null,null,0.44],
+["SCHD","Schwab U.S. Dividend Equity","Fund",0.00,34.19,1.5,3.0,9.8,28.7,28.6,14.5,8.7,12.7,null,null,2.98],
+["JEPQ","JPMorgan Nasdaq Equity Premium Income","Fund",0.38,55.30,10.1,-6.5,-3.9,6.3,6.4,15.2,null,null,null,null,12.73],
+["SGOV","iShares 0-3 Month Treasury Bond","Fund",0.01,100.30,0.3,1.0,1.9,3.6,3.7,4.4,4.0,null,null,null,3.62],
+["VOO","Vanguard S&P 500","Fund",0.57,672.50,5.8,-5.4,-1.4,8.2,8.4,16.8,10.5,14.4,null,null,1.10],
+["MSFT","Microsoft","Stock",1.46,458.76,-5.3,-8.4,25.4,-4.4,-4.8,7.7,7.3,23.5,19.0,0.87,0.89],
+["NVDA","NVIDIA","Stock",0.16,141.44,12.9,-37.7,-32.0,-23.9,-21.5,42.1,37.1,49.0,8.5,0.12,0.73],
+["TSLA","Tesla","Stock",-0.46,391.54,13.2,4.3,-3.3,-12.9,-18.6,16.4,2.1,39.3,180.9,7.30,0.00],
+["AAPL","Apple","Stock",1.26,342.01,-0.2,1.0,15.3,26.2,25.4,21.6,14.6,29.1,32.3,2.56,0.33],
+["AMZN","Amazon.com","Stock",1.98,269.62,9.2,4.3,15.8,16.8,18.6,21.1,10.1,21.8,24.7,1.78,0.00],
+["AVGO","Broadcom","Stock",2.42,399.79,31.3,10.2,2.1,16.1,18.3,54.4,45.5,40.2,13.0,0.23,0.74],
+["ANET","Arista Networks","Stock",1.98,230.67,37.6,12.3,32.1,76.0,75.9,57.6,45.0,43.9,38.0,0.99,0.00],
+["INTU","Intuit","Stock",-0.46,276.47,2.2,-8.7,8.2,-57.7,-58.2,-23.1,-14.9,10.1,10.7,0.72,2.01],
+["GOOG","Alphabet Class C","Stock",2.61,285.87,8.4,-18.5,-17.9,-8.7,-7.1,27.0,14.8,22.3,18.6,0.93,0.32],
+["GOOGL","Alphabet Class A","Stock",2.72,290.16,9.5,-18.2,-16.9,-7.0,-5.3,28.0,15.1,22.2,18.8,0.94,0.31],
+["META","Meta Platforms","Stock",1.41,722.49,28.9,-2.5,28.3,9.8,10.0,27.3,16.8,20.3,20.3,0.95,0.30],
+["PANW","Palo Alto Networks","Stock",1.19,493.26,43.7,32.7,72.2,167.8,163.9,49.6,39.7,37.2,100.1,6.63,0.00],
+["CRWD","CrowdStrike","Stock",0.38,256.12,11.6,2.7,51.7,118.6,112.9,58.9,38.0,null,154.3,5.26,0.00],
+["JPM","JPMorgan Chase","Stock",0.56,305.93,-1.5,-12.7,-6.8,-3.2,-1.7,24.2,16.9,16.5,11.9,1.25,2.19],
+["VFTNX","Vanguard FTSE Social Index (Inst)","Fund",0.62,50.06,6.7,-6.8,-2.0,6.9,7.1,16.5,9.6,14.8,null,null,0.93],
+["SPCX","SpaceX Class A","Stock",-1.45,151.77,18.8,-0.1,-1.8,null,null,null,null,null,null,null,0.00],
+["TSM","Taiwan Semiconductor (ADR)","Stock",0.84,358.04,12.7,-19.3,-23.0,19.1,25.3,52.9,26.4,31.7,15.3,0.44,1.13],
+["ASML","ASML Holding (ADR)","Stock",-1.80,1408.56,11.2,-17.6,-26.8,32.5,34.2,24.0,13.1,30.0,22.0,0.58,0.67],
+["MU","Micron Technology","Stock",-0.79,800.00,34.6,-23.4,-33.9,180.5,201.2,111.4,54.4,43.7,3.9,0.27,0.07],
+["SNDK","SanDisk","Stock",-0.51,91.85,15.9,-58.4,-67.7,209.5,209.2,null,null,null,2.6,0.10,0.00],
+["TOL","Toll Brothers","Stock",-1.02,128.60,-9.5,-4.9,-15.0,-4.2,-7.3,8.6,13.3,16.5,10.4,null,0.80],
+["MA","Mastercard","Stock",0.64,658.99,5.3,16.3,36.6,16.2,15.9,16.3,13.6,21.1,28.4,1.75,0.62],
+["AXP","American Express","Stock",-0.89,299.53,-0.7,-4.2,-10.9,-18.1,-19.5,18.3,14.3,16.6,14.8,1.02,1.27],
+["MS","Morgan Stanley","Stock",0.11,168.40,1.6,-17.8,-25.0,-3.0,-2.7,25.3,15.0,18.1,12.4,1.43,2.74],
+["VST","Vistra","Stock",6.46,148.90,29.2,5.8,-10.8,-7.3,-8.1,58.0,47.9,27.4,15.1,1.32,0.68],
+["NFLX","Netflix","Stock",2.50,63.07,11.2,-14.0,-13.5,-32.7,-33.2,9.0,0.9,17.7,16.8,3.27,0.00],
+["BRK-B","Berkshire Hathaway Class B","Stock",0.27,577.74,1.4,15.1,18.2,14.9,16.8,17.4,14.1,13.5,25.3,63.30,0.00],
+["LLY","Eli Lilly","Stock",-0.04,1314.47,-2.4,13.0,19.6,23.1,23.4,32.0,37.8,35.5,25.8,0.59,0.60],
+["KO","Coca-Cola","Stock",-0.64,92.78,-3.8,7.1,18.0,36.0,35.8,19.6,12.6,11.8,26.3,3.44,2.28],
+["AMD","Advanced Micro Devices","Stock",-1.54,504.94,19.0,-18.0,-8.5,135.8,136.6,50.7,28.5,46.2,28.6,0.24,0.00],
+["ANT","Anthropic Class A","Stock",-4.24,148.50,67.0,null,null,null,null,null,null,null,null,null,0.00],
+["NET","Cloudflare","Stock",6.18,398.00,44.7,13.2,82.3,101.9,103.4,68.5,24.8,null,205.0,5.40,0.00],
+["PLTR","Palantir Technologies","Stock",1.36,207.04,44.3,13.1,73.3,16.5,7.1,129.3,62.6,null,80.7,1.60,0.00],
+["SMCI","Super Micro Computer","Stock",1.50,26.45,22.2,-35.8,-25.4,-9.6,-15.0,-2.4,43.2,25.2,3.8,0.59,0.00],
+["DDOG","Datadog","Stock",0.50,204.14,29.7,-16.7,-7.8,50.1,45.4,18.9,2.8,null,63.8,3.89,0.00],
+["SNOW","Snowflake","Stock",0.69,296.92,16.5,-12.5,31.0,35.4,33.5,14.3,-2.6,null,94.2,2.26,0.00],
+["PYPL","PayPal","Stock",0.09,55.42,4.2,5.6,31.5,-4.0,-6.3,-2.9,-21.5,3.6,9.4,1.40,1.03],
+["CRWV","CoreWeave","Stock",-1.17,54.86,38.9,-35.8,-50.7,-23.4,-33.9,null,null,null,null,null,0.00],
+["ORCL","Oracle","Stock",0.43,120.98,19.6,-18.3,-30.4,-37.1,-36.1,5.9,8.2,13.8,11.1,0.33,1.67]
+];
+const EXP=[["VOO","Vanguard S&P 500 ETF",0.03],["VFTNX","Vanguard FTSE Social Index (Inst), mutual fund",0.03],["SCHD","Schwab U.S. Dividend Equity ETF",0.06],["FTEC","Fidelity MSCI Information Technology ETF",0.084],["VGT","Vanguard Information Technology ETF",0.09],["SGOV","iShares 0-3 Month Treasury Bond ETF",0.09],["JEPQ","JPMorgan Nasdaq Equity Premium Income ETF",0.35]];
+const STAR="6,0.5 7.5,4.2 11.5,4.4 8.4,6.9 9.5,10.9 6,8.7 2.5,10.9 3.6,6.9 0.5,4.4 4.5,4.2";
+const GRAY="#8E8E93";
+function starFill(v){ if(v==null||Math.abs(v)<0.05) return GRAY; return v>0?"#34C759":"#FF3B30"; }
+function na(){ return '<span class="na">N/A</span>'; }
+function cellNum(v,dp,cls){ return v==null?'<td data-sort-value="">'+na()+'</td>':'<td data-sort-value="'+v+'"><span class="'+(cls||"")+'">'+v.toFixed(dp)+'</span></td>'; }
+function growthCell(v){ if(v==null) return '<td data-sort-value="">'+na()+'</td>'; const cls=v<0?"loss":"gain"; return '<td data-sort-value="'+v+'"><span class="'+cls+'">'+(v>0?"+":"")+v.toFixed(1)+'%</span></td>'; }
+function dailyCell(v){ const cls=Math.abs(v)<0.05?"flat":(v>0?"up":"down"); const t=(v>0?"+":"")+v.toFixed(1)+"%"; return '<td data-sort-value="'+v+'"><span class="pill '+cls+'">'+t+'</span></td>'; }
+function trendCell(r){
+ const vals=[r[5],r[6],r[7],r[8]]; const names=["1M","3M","6M","YTD"];
+ let score=0; let parts="";
+ vals.forEach((v,i)=>{
+   const c=starFill(v); if(c==="#34C759") score++; else if(c==="#FF3B30") score--;
+   const tt=v==null?(names[i]+" n/a"):(names[i]+" "+(v>0?"+":"")+v.toFixed(1)+"%");
+   parts+=(i>0?'<span class="tsep">-</span>':'')+'<span class="tl" style="color:'+c+'" title="'+tt+'">'+names[i]+'</span>';
+ });
+ const aria="Trend: "+vals.map((v,i)=>names[i]+" "+(v==null?"n/a":(v>0?"+":"")+v.toFixed(1)+"%")).join(", ");
+ return '<td data-sort-value="'+score+'" aria-label="'+aria+'"><span class="tlabels">'+parts+'</span></td>';
+}
+function buildRow(r){
+ const tr=document.createElement("tr");
+ tr.innerHTML=
+  '<td class="sym"><div class="t">'+r[0]+'</div><div class="n">'+r[1]+'</div></td>'+
+  dailyCell(r[3])+
+  '<td data-sort-value="'+r[4]+'">'+r[4].toFixed(2)+'</td>'+
+  trendCell(r)+
+  growthCell(r[8])+
+  growthCell(r[9])+
+  growthCell(r[10])+
+  growthCell(r[11])+
+  growthCell(r[12])+
+  cellNum(r[13],1)+
+  cellNum(r[14],1)+
+  (r[15]==null?'<td data-sort-value="">'+na()+'</td>':'<td data-sort-value="'+r[15]+'">'+r[15].toFixed(2)+'%</td>');
+ return tr;
+}
+// header
+const hrow=document.getElementById("hrow");
+let sortCol=-1, sortDir=1;
+COLS.forEach((c,i)=>{
+ const th=document.createElement("th");
+ th.textContent=c.label;
+ if(i===0){ th.className="sym"; }
+ else {
+   th.className="sortable"; th.setAttribute("role","button"); th.setAttribute("tabindex","0");
+   const arr=document.createElement("span"); arr.className="arr"; arr.textContent=""; th.appendChild(document.createTextNode(" ")); th.appendChild(arr);
+   th.dataset.col=i;
+   const act=()=>sortBy(i);
+   th.addEventListener("click",act);
+   th.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); act(); } });
+ }
+ hrow.appendChild(th);
+});
+function sv(tr,ci){ const v=tr.cells[ci].dataset.sortValue; if(v===undefined||v==="") return null; const n=parseFloat(v); return isNaN(n)?null:n; }
+function sortBy(ci){
+ if(sortCol===ci) sortDir=-sortDir; else { sortCol=ci; sortDir=1; }
+ const body=document.getElementById("body");
+ const rows=[...body.rows];
+ rows.sort((a,b)=>{ const va=sv(a,ci), vb=sv(b,ci); if(va==null&&vb==null) return 0; if(va==null) return 1; if(vb==null) return -1; return (va-vb)*sortDir; });
+ rows.forEach(r=>body.appendChild(r));
+ hrow.querySelectorAll("th.sortable").forEach(th=>{ const s=th.querySelector(".arr"); s.textContent = (Number(th.dataset.col)===ci) ? (sortDir>0?"▲":"▼") : ""; });
+}
+// body (initial order: daily % lowest to highest)
+const body=document.getElementById("body");
+ROWS.slice().sort((a,b)=>a[3]-b[3]).forEach(r=>body.appendChild(buildRow(r)));
+// expense ratio list
+const ex=document.getElementById("exp");
+EXP.slice().sort((a,b)=>a[2]-b[2]).forEach(e=>{
+ const tr=document.createElement("tr");
+ tr.innerHTML='<td class="sym"><div class="t">'+e[0]+'</div><div class="n">'+e[1]+'</div></td><td class="r" data-sort-value="'+e[2]+'" style="text-align:right">'+e[2].toFixed(2)+'%</td>';
+ ex.appendChild(tr);
+});
+</script>
+</body></html>
