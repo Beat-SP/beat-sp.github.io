@@ -18,12 +18,20 @@ PRIVATE = [r"/Users/", r"[\w.+-]+@[\w-]+\.(?:com|net|org|edu|io)\b", r"CloudStor
            r"(?<![\d.])\d{3}-\d{3}-\d{4}(?![\d.])", r"\bgh[pousr]_\w{20,}", r"\bsk-[\w-]{20,}"]
 # More blocked words, comma separated, kept out of this public file.
 PRIVATE += [re.escape(w.strip()) for w in os.environ.get("BLOCK_WORDS", "").split(",") if w.strip()]
-NAV = ('<nav aria-label="Beat-SP" style="display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 20px;'
-       'background:#0b5d3f;font:600 14px/1.4 system-ui,sans-serif">'
-       + "".join(f'<a href="{h}" style="color:#fff;text-decoration:none">{t}</a>' for h, t in [
-           ("./", "Beat-SP home"), ("stock-trend-metrics.html", "Metrics"),
-           ("stock-trend-graph.html", "Growth chart"), ("stock-exit-rules.html", "Signals")])
-       + "</nav>")
+LINKS = [("./#compounding", "Learn"), ("./#goal", "Goal"), ("stock-trend-metrics.html", "Metrics"),
+         ("stock-trend-graph.html", "Chart"), ("stock-exit-rules.html", "Signals")]
+
+
+def nav(page):
+    """The shared menu, styled by nav.css. index.html holds the same markup."""
+    links = "".join(f'<a href="{h}"' + (' aria-current="page"' if h == f"{page}.html" else "") + f">{t}</a>"
+                    for h, t in LINKS)
+    # The signals page has its own sticky ticker list, which must sit below the menu.
+    extra = ("<style>@media(min-width:821px){.tabs{top:calc(var(--bsp-h) + 12px)!important;"
+             "max-height:calc(100vh - var(--bsp-h) - 24px)!important}}</style>" if page == "stock-exit-rules" else "")
+    return ('<link rel="stylesheet" href="nav.css">' + extra
+            + '<div class="bsp-space"></div><nav id="bsp-nav" aria-label="Beat-SP"><div>'
+            + f'<a class="bsp-logo" href="./">Beat-SP</a><div class="bsp-links">{links}</div></div></nav>')
 
 
 def newest(src, name):
@@ -43,13 +51,13 @@ def build(name, path):
         if re.search(p, html, re.I):
             raise ValueError(f"{name}: {path.name} contains possible private text (pattern {p})")
     if re.match(r"\s*<!doctype", html, re.I):
-        html, n = re.subn(r"</head>\s*<body[^>]*>", lambda m: m[0] + NAV, html, count=1, flags=re.I)
+        html, n = re.subn(r"</head>\s*<body[^>]*>", lambda m: m[0] + nav(name), html, count=1, flags=re.I)
         if n != 1:
             raise ValueError(f"{name}: could not find the page body")
         return html
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'
-            + NAV + html + "</body></html>\n")
+            + nav(name) + html + "</body></html>\n")
 
 
 def main():

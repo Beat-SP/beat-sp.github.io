@@ -6,6 +6,7 @@
 <title>Beat-SP: see what your money can become</title>
 <meta name="description" content="Beat-SP helps the next generation save, invest and build long-term wealth. Watch compound interest work, find the return your goal needs, then explore stock data.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b5d3f'/><path d='M6 24C16 24 22 18 26 7' stroke='%23ffc93c' stroke-width='4' fill='none' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="nav.css">
 <style>
 :root{color-scheme:light;--ink:#11261d;--mut:#50645a;--bg:#fff;--soft:#eef6f1;--line:#d5e3da;--put:#0b5d3f;--grow:#ffc93c}
 *{box-sizing:border-box}
@@ -14,11 +15,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next"
 .w{max-width:1080px;margin:0 auto;padding:0 22px}
 a{color:var(--put)}
 :focus-visible{outline:3px solid var(--grow);outline-offset:3px}
-header .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:21px;text-decoration:none;color:var(--ink)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-nav a:hover{text-decoration:underline}
 h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.03em;margin:0 0 16px;max-width:15ch;text-wrap:balance}
 h2{font-size:clamp(27px,3.8vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 h3{font-size:21px;margin:0 0 6px;line-height:1.25}
@@ -26,9 +22,14 @@ p{margin:0 0 14px;max-width:64ch}
 .mut{color:var(--mut)}.small{font-size:14px}
 section{padding:64px 0}
 .soft{background:var(--soft)}
-.hero{background:var(--put);color:#fff;padding:56px 0 48px}
+/* The green section always fills exactly one window; the chart takes whatever height is left. */
+.hero{background:var(--put);color:#fff;padding:clamp(16px,3.6vh,44px) 0 clamp(14px,2.6vh,30px);min-height:calc(100vh - var(--bsp-h));min-height:calc(100svh - var(--bsp-h));display:flex}
+.hero>.w{width:100%;display:flex;flex-direction:column}
+.hero h1{max-width:none;font-size:clamp(30px,min(5.4vw,8.4vh),64px);margin-bottom:clamp(6px,1.4vh,16px)}
+.hero p{margin-bottom:0;max-width:80ch}
 .hero p{color:#d6ebe0}
-.stage{margin-top:28px}
+.stage{margin-top:clamp(10px,2.6vh,28px);flex:1;display:flex;flex-direction:column}
+.plot{flex:1 1 0;min-height:120px;position:relative}.plot svg{position:absolute;inset:0;height:100%}
 .nums{display:flex;gap:14px 44px;flex-wrap:wrap;margin-bottom:12px}
 .nums b{display:block;font-size:clamp(26px,4vw,40px);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .nums span{font-size:14px;display:flex;align-items:center;gap:7px}
@@ -58,13 +59,12 @@ button:hover,.btn:hover{filter:brightness(.95)}
 .pages .go{font-weight:700;color:var(--put);white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:14px;color:var(--mut)}
 footer p{max-width:90ch}
-@media(max-width:760px){section{padding:46px 0}svg text{font-size:36px;transform:translateY(16px)}#hero,#race{margin-bottom:22px}.tri{grid-template-columns:1fr}.dots{grid-template-columns:repeat(15,1fr);aspect-ratio:auto;min-height:60px}.calc{grid-template-columns:1fr;gap:24px}.pages a{grid-template-columns:72px 1fr;gap:16px}.pages .go{grid-column:2}}
+@media(max-width:760px){section{padding:46px 0}#race text{font-size:36px;transform:translateY(16px)}#race{margin-bottom:22px}.hero .nums{gap:8px 28px}.tri{grid-template-columns:1fr}.dots{grid-template-columns:repeat(15,1fr);aspect-ratio:auto;min-height:60px}.calc{grid-template-columns:1fr;gap:24px}.pages a{grid-template-columns:72px 1fr;gap:16px}.pages .go{grid-column:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="./">Beat-SP</a>
-<nav aria-label="Main"><a href="#compounding">Compounding</a><a href="#goal">Your goal</a><a href="#stocks">Stock data</a></nav></div></header>
+<div class="bsp-space"></div><nav id="bsp-nav" aria-label="Beat-SP"><div><a class="bsp-logo" href="./">Beat-SP</a><div class="bsp-links"><a href="#compounding">Learn</a><a href="#goal">Goal</a><a href="stock-trend-metrics.html">Metrics</a><a href="stock-trend-graph.html">Chart</a><a href="stock-exit-rules.html">Signals</a></div></div></nav>
 <main>
 <div class="hero"><div class="w">
 <h1>Small money, given time, gets big.</h1>
@@ -75,7 +75,7 @@ footer p{max-width:90ch}
 <div><b id="hPut">$48,000</b><span><i class="sw" style="background:#7fc8a5"></i>You put in</span></div>
 <div><b id="hGro">$274,108</b><span><i class="sw" style="background:#ffc93c"></i>Growth added</span></div>
 </div>
-<svg id="hero" viewBox="0 0 1000 330" role="img" aria-label="Chart: $100 a month at 8% a year grows to about $322,000 over 40 years, of which $48,000 is money put in."></svg>
+<div class="plot"><svg id="hero" role="img" aria-label="Chart: $100 a month at 8% a year grows to about $322,000 over 40 years, of which $48,000 is money put in."></svg></div>
 <div class="ctl"><button id="hPlay">Replay</button><label>Drag through the years<input id="hR" type="range" min="0" max="40" step="0.1" value="40"></label></div>
 </div></div></div>
 
@@ -135,11 +135,12 @@ function player(btn,draw,max,ms,el){let id=0;const stop=()=>{cancelAnimationFram
  if(!still&&'IntersectionObserver'in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();play()}},{threshold:.35});o.observe(el)}return stop}
 function pts(f,a,b,X,Y){const n=80,o=[];for(let k=0;k<=n;k++){const t=a+(b-a)*k/n;o.push(X(t).toFixed(1)+' '+Y(f(t)).toFixed(1))}return o.join('L')}
 // Hero
-{const T=40,M=fv(0,100,.08,T),X=t=>t/T*1000,Y=v=>295-v/M*280;
-const draw=t=>{const v=fv(0,100,.08,t),p=1200*t;$('hTot').textContent=usd(v);$('hPut').textContent=usd(p);$('hGro').textContent=usd(Math.max(0,v-p));$('hYr').textContent=Math.round(t);$('hR').value=t;
-let s='<line x1="0" x2="1000" y1="295" y2="295" stroke="#5f9f84"/>';
-if(t>0){s+=`<path fill="#ffc93c" d="M0 295L${pts(z=>fv(0,100,.08,z),0,t,X,Y)}L${X(t)} 295Z"/><path fill="#7fc8a5" d="M0 295L${X(t)} ${Y(p)}L${X(t)} 295Z"/><circle cx="${X(t)}" cy="${Y(v)}" r="9" fill="#fff"/>`}
-for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="321" fill="#d6ebe0" font-size="18" text-anchor="${y==0?'start':y==T?'end':'middle'}">Year ${y}</text>`;$('hero').innerHTML=s};
+{const T=40,M=fv(0,100,.08,T),box=$('hero').parentNode;let W=1000,B=295,now=T;const X=t=>t/T*W,Y=v=>B-v/M*(B-12);
+const draw=t=>{now=t;const v=fv(0,100,.08,t),p=1200*t;$('hTot').textContent=usd(v);$('hPut').textContent=usd(p);$('hGro').textContent=usd(Math.max(0,v-p));$('hYr').textContent=Math.round(t);$('hR').value=t;
+let s=`<line x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="#5f9f84"/>`;
+if(t>0){s+=`<path fill="#ffc93c" d="M0 ${B}L${pts(z=>fv(0,100,.08,z),0,t,X,Y)}L${X(t)} ${B}Z"/><path fill="#7fc8a5" d="M0 ${B}L${X(t)} ${Y(p)}L${X(t)} ${B}Z"/><circle cx="${X(t)}" cy="${Y(v)}" r="9" fill="#fff"/>`}
+for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="${B+21}" fill="#d6ebe0" font-size="${W<500?13:16}" text-anchor="${y==0?'start':y==T?'end':'middle'}">Year ${y}</text>`;$('hero').innerHTML=s};
+const size=()=>{W=box.clientWidth;B=box.clientHeight-28;$('hero').setAttribute('viewBox',`0 0 ${W} ${B+28}`);draw(now)};size();new ResizeObserver(size).observe(box);
 const stop=player($('hPlay'),draw,T,6500,$('hero'));$('hR').oninput=e=>{stop();draw(+e.target.value)}}
 // Dots
 {const R=[4,8,12];$('tri').innerHTML=R.map(r=>`<div><h3>${r}% a year</h3><div class="dots" id="d${r}"></div><div class="big" id="v${r}"></div></div>`).join('');
