@@ -79,21 +79,21 @@ footer p{max-width:90ch}
 
 <section id="compounding" data-track="compare_returns"><div class="w">
 <h2>A few extra percent changes everything</h2>
-<p class="mut" style="max-width:96ch">Three people each invest $1,000 once, at the very beginning. They never add another dollar and wait 40 years. The only difference is how much their money grows each year: 8%, 12% or 25%.</p>
+<p class="mut" style="max-width:96ch">Three people each invest $1,000 once, at the very beginning. They never add another dollar and wait 40 years. The only difference is how much their money grows each year: 8%, 12% or 15%.</p>
 <div class="panel">
 <div class="after">After <b id="cYr">40</b> years</div>
 <div class="nums" aria-live="off">
 <div><b id="cPut">$1,000</b><span><i class="sw" style="background:#7fc8a5"></i>Your investment</span></div>
 <div><b id="c8">$21,725</b><span><i class="sw" style="background:#ffc93c"></i>Total at 8% a year</span></div>
 <div><b id="c12">$93,051</b><span><i class="sw" style="background:#f98455"></i>Total at 12% a year</span></div>
-<div><b id="c25">$7,523,164</b><span><i class="sw" style="background:#5aa6f5"></i>Total at 25% a year</span></div>
+<div><b id="c15">$267,864</b><span><i class="sw" style="background:#5aa6f5"></i>Total at 15% a year</span></div>
 </div>
-<div class="plot"><svg id="cmp" role="img" aria-label="Chart: a single $1,000 investment grows over 40 years to about $21,700 at 8% a year, $93,100 at 12% and $7.5 million at 25%."></svg></div>
+<div class="plot"><svg id="cmp" role="img" aria-label="Chart: a single $1,000 investment grows over 40 years to about $21,700 at 8% a year, $93,100 at 12% and $267,900 at 15%."></svg></div>
 <div class="ctl"><button id="cPlay">Replay</button><label>Drag through the years<input id="cR" type="range" min="0" max="40" step="0.1" value="40"></label></div>
 </div>
-<p style="margin-top:20px">25% is only about three times 8%, but it ends with more than 340 times the money. Each year's growth gets added in and grows too, so a small difference keeps getting bigger.</p>
+<p style="margin-top:20px">15% is less than twice 8%, but it ends with more than 12 times the money. Each year's growth gets added in and grows too, so a small difference keeps getting bigger.</p>
 <p class="small mut"><b>A shortcut to remember:</b> divide 72 by the yearly return to estimate how many years money takes to double. At 8%, that's about 9 years.</p>
-<p class="small mut"><b>Keep in mind:</b> 25% a year for 40 years is a math example, not something to expect. Even Warren Buffett, one of the most successful investors ever, averaged about 20% a year. Higher returns usually come with bigger drops along the way.</p>
+<p class="small mut"><b>Keep in mind:</b> higher returns usually come with bigger drops along the way, and very few investments keep up 15% a year for 40 years. Treat it as a math example, not something to expect.</p>
 </div></section>
 
 <section class="soft" data-track="early_start"><div class="w">
@@ -157,7 +157,7 @@ for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="${B+25}" fill="#d6ebe0" font-siz
 const size=()=>{W=box.clientWidth;B=box.clientHeight-32;svg.setAttribute('viewBox',`0 0 ${W} ${B+32}`);draw(now)};size();new ResizeObserver(size).observe(box);
 const stop=player(btn,draw,T,6500,svg);range.oninput=e=>{stop();draw(+e.target.value)}}
 growth($('hero'),$('hPlay'),$('hR'),0,100,[[.08,'#ffc93c']],(t,p,[v])=>{$('hTot').textContent=usd(v);$('hPut').textContent=usd(p);$('hGro').textContent=usd(Math.max(0,v-p));$('hYr').textContent=Math.round(t)});
-growth($('cmp'),$('cPlay'),$('cR'),1000,0,[[.25,'#5aa6f5','25%'],[.12,'#f98455','12%'],[.08,'#ffc93c','8%']],(t,p,v)=>{$('cYr').textContent=Math.round(t);$('cPut').textContent=usd(p);['c25','c12','c8'].forEach((k,i)=>$(k).textContent=usd(v[i]))});
+growth($('cmp'),$('cPlay'),$('cR'),1000,0,[[.15,'#5aa6f5','15%'],[.12,'#f98455','12%'],[.08,'#ffc93c','8%']],(t,p,v)=>{$('cYr').textContent=Math.round(t);$('cPut').textContent=usd(p);['c15','c12','c8'].forEach((k,i)=>$(k).textContent=usd(v[i]))});
 // Race
 {const mya=a=>a<=32?fv(0,200,.08,a-22):fv(0,200,.08,10)*Math.pow(1.08,a-32),leo=a=>a<=32?0:fv(0,200,.08,a-32),X=a=>(a-22)/40*1000,Y=v=>285-v/mya(62)*270;
 const draw=t=>{const a=22+t;$('mV').textContent=usd(mya(a));$('lV').textContent=usd(leo(a));$('rA').textContent=Math.floor(a);
