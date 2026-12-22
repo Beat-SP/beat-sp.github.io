@@ -50,7 +50,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="stock-"]');
   if(a)return track('stock_page_click',{target_page:a.getAttribute('href').replace('.html',''),link_area:a.closest('#bsp-nav')?'menu':a.closest('#goal')?'goal_calculator':'stock_list'});
   const b=e.target.closest('button');if(!b)return;
-  const anim={hPlay:'monthly_saving',dPlay:'doubling',rPlay:'early_start'}[b.id];
+  const anim={hPlay:'monthly_saving',cPlay:'compare_returns',rPlay:'early_start'}[b.id];
   if(anim)return track('animation_replay',{animation:anim});
   if(page==='stock-exit-rules'&&b.dataset.t)return track('ticker_select',{ticker:b.dataset.t,source_page:'signals'});
   if(page==='stock-trend-graph'){
@@ -62,7 +62,7 @@ document.addEventListener('click',e=>{
 let wait;
 document.addEventListener('change',e=>{
   const id=e.target.id;
-  if(id==='hR')return track('year_slider',{});
+  if(id==='hR'||id==='cR')return track('year_slider',{});
   if(!['iG','iS','iM','iY'].includes(id))return;
   clearTimeout(wait);wait=setTimeout(()=>{
     const t=document.getElementById('need').textContent,n=parseFloat(t);

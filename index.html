@@ -40,11 +40,9 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 input[type=range]{width:100%;accent-color:var(--grow);height:28px;display:block}
 button,.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:11px 20px;background:var(--grow);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
 button:hover,.btn:hover{filter:brightness(.95)}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:26px 0 8px}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;aspect-ratio:10/6;margin:12px 0;align-content:end}
-.dots i{aspect-ratio:1;border-radius:50%;background:var(--grow);border:2px solid #d99f00;animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
-.dots i:first-child{background:var(--put);border-color:var(--put)}
-@keyframes pop{from{transform:scale(0)}}
+.panel{background:var(--put);color:#fff;border-radius:18px;padding:clamp(18px,3vw,30px);margin-top:24px}
+.panel .plot{height:clamp(220px,34vh,400px)}
+.after{font-size:18px;margin-bottom:10px;color:#d6ebe0}.after b{color:#fff;font-variant-numeric:tabular-nums}
 .big{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:24px}
 .calc label{display:block;font-weight:600;margin-bottom:12px}
@@ -59,8 +57,8 @@ button:hover,.btn:hover{filter:brightness(.95)}
 .pages .go{font-weight:700;color:var(--put);white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:14px;color:var(--mut)}
 footer p{max-width:90ch}
-@media(max-width:760px){section{padding:46px 0}#race text{font-size:36px;transform:translateY(16px)}#race{margin-bottom:22px}.hero .nums{gap:8px 28px}.plot{min-height:76px}.tri{grid-template-columns:1fr}.dots{grid-template-columns:repeat(15,1fr);aspect-ratio:auto;min-height:60px}.calc{grid-template-columns:1fr;gap:24px}.pages a{grid-template-columns:72px 1fr;gap:16px}.pages .go{grid-column:2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i{animation:none}}
+@media(max-width:760px){section{padding:46px 0}#race text{font-size:36px;transform:translateY(16px)}#race{margin-bottom:22px}.hero .nums{gap:8px 28px}.plot{min-height:76px}.panel .nums{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.calc{grid-template-columns:1fr;gap:24px}.pages a{grid-template-columns:72px 1fr;gap:16px}.pages .go{grid-column:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -79,12 +77,22 @@ footer p{max-width:90ch}
 <div class="ctl"><button id="hPlay">Replay</button><label>Drag through the years<input id="hR" type="range" min="0" max="40" step="0.1" value="40"></label></div>
 </div></div></div>
 
-<section id="compounding" data-track="doubling"><div class="w">
+<section id="compounding" data-track="compare_returns"><div class="w">
 <h2>A few extra percent changes everything</h2>
-<p class="mut">Each circle is $1,000. Everyone starts with one, adds nothing, and waits. Only the yearly return differs.</p>
-<div class="tri" id="tri"></div>
-<div class="ctl"><button id="dPlay">Replay</button><span class="big">Year <span id="dYr">36</span></span></div>
-<p class="small mut" style="margin-top:16px"><b>A shortcut to remember:</b> divide 72 by the yearly return to estimate how many years money takes to double. At 8%, that's about 9 years. Higher returns usually come with bigger drops along the way.</p>
+<p class="mut" style="max-width:96ch">Three people each invest $100 every month for 40 years. Each puts in the same $48,000. The only difference is how much their money grows each year: 4%, 8% or 12%.</p>
+<div class="panel">
+<div class="after">After <b id="cYr">40</b> years</div>
+<div class="nums" aria-live="off">
+<div><b id="cPut">$48,000</b><span><i class="sw" style="background:#7fc8a5"></i>Your investment</span></div>
+<div><b id="c4">$116,106</b><span><i class="sw" style="background:#5aa6f5"></i>Total at 4% a year</span></div>
+<div><b id="c8">$322,108</b><span><i class="sw" style="background:#ffc93c"></i>Total at 8% a year</span></div>
+<div><b id="c12">$970,102</b><span><i class="sw" style="background:#f98455"></i>Total at 12% a year</span></div>
+</div>
+<div class="plot"><svg id="cmp" role="img" aria-label="Chart: $100 a month for 40 years grows to about $116,000 at 4% a year, $322,000 at 8% and $970,000 at 12%. In each case $48,000 is money put in."></svg></div>
+<div class="ctl"><button id="cPlay">Replay</button><label>Drag through the years<input id="cR" type="range" min="0" max="40" step="0.1" value="40"></label></div>
+</div>
+<p style="margin-top:20px">12% is only three times 4%, but it ends with more than eight times the money. Each year's growth gets added in and grows too, so a small difference keeps getting bigger.</p>
+<p class="small mut"><b>Keep in mind:</b> higher returns usually come with bigger drops along the way, and very few investments keep up 12% a year for 40 years.</p>
 </div></section>
 
 <section class="soft" data-track="early_start"><div class="w">
@@ -134,19 +142,21 @@ function player(btn,draw,max,ms,el){let id=0;const stop=()=>{cancelAnimationFram
  btn.onclick=play;draw(max);
  if(!still&&'IntersectionObserver'in window){const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){o.disconnect();play()}},{threshold:.35});o.observe(el)}return stop}
 function pts(f,a,b,X,Y){const n=80,o=[];for(let k=0;k<=n;k++){const t=a+(b-a)*k/n;o.push(X(t).toFixed(1)+' '+Y(f(t)).toFixed(1))}return o.join('L')}
-// Hero
-{const T=40,M=fv(0,100,.08,T),box=$('hero').parentNode;let W=1000,B=295,now=T;const X=t=>t/T*W,Y=v=>B-v/M*(B-12);
-const draw=t=>{now=t;const v=fv(0,100,.08,t),p=1200*t;$('hTot').textContent=usd(v);$('hPut').textContent=usd(p);$('hGro').textContent=usd(Math.max(0,v-p));$('hYr').textContent=Math.round(t);$('hR').value=t;
+// Growth chart: $100 a month for 40 years. rates = [yearly return, color, label], highest first
+function growth(svg,btn,range,rates,show){const T=40,f=r=>z=>fv(0,100,r,z),M=f(rates[0][0])(T),box=svg.parentNode;let W=1000,B=295,now=T;const X=t=>t/T*W,Y=v=>B-v/M*(B-12);
+const draw=t=>{now=t;const p=1200*t,v=rates.map(r=>f(r[0])(t));show(t,p,v);range.value=t;
 let s=`<line x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="#5f9f84"/>`;
-if(t>0){s+=`<path fill="#ffc93c" d="M0 ${B}L${pts(z=>fv(0,100,.08,z),0,t,X,Y)}L${X(t)} ${B}Z"/><path fill="#7fc8a5" d="M0 ${B}L${X(t)} ${Y(p)}L${X(t)} ${B}Z"/><circle cx="${X(t)}" cy="${Y(v)}" r="9" fill="#fff"/>`}
+if(t>0){const gap=rates.length>1?' stroke="#0b5d3f" stroke-width="1.5"':'';
+for(const [r,c] of rates)s+=`<path fill="${c}"${gap} d="M0 ${B}L${pts(f(r),0,t,X,Y)}L${X(t)} ${B}Z"/>`;
+s+=`<path fill="#7fc8a5"${gap} d="M0 ${B}L${X(t)} ${Y(p)}L${X(t)} ${B}Z"/>`;
+rates.forEach((r,i)=>{const y=Y(v[i]);s+=`<circle cx="${X(t)}" cy="${y}" r="${gap?7:9}" fill="#fff"${gap}/>`;
+if(r[2]&&(i+1<v.length?Y(v[i+1]):B)-y>20&&X(t)>60)s+=`<text x="${X(t)-13}" y="${y-(i?4:-5)}" font-size="16" font-weight="700" text-anchor="end" fill="${i?'#11261d':'#fff'}">${r[2]}</text>`})}
 for(let y=0;y<=T;y++)s+=`<line x1="${X(y)}" x2="${X(y)}" y1="${B}" y2="${B+(y%10?5:9)}" stroke="#d6ebe0" stroke-width="${y%10?1:2}"/>`;
-for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="${B+25}" fill="#d6ebe0" font-size="${W<500?13:16}" text-anchor="${y==0?'start':y==T?'end':'middle'}">Year ${y}</text>`;$('hero').innerHTML=s};
-const size=()=>{W=box.clientWidth;B=box.clientHeight-32;$('hero').setAttribute('viewBox',`0 0 ${W} ${B+32}`);draw(now)};size();new ResizeObserver(size).observe(box);
-const stop=player($('hPlay'),draw,T,6500,$('hero'));$('hR').oninput=e=>{stop();draw(+e.target.value)}}
-// Dots
-{const R=[4,8,12];$('tri').innerHTML=R.map(r=>`<div><h3>${r}% a year</h3><div class="dots" id="d${r}"></div><div class="big" id="v${r}"></div></div>`).join('');
-const draw=t=>{$('dYr').textContent=Math.floor(t);for(const r of R){const v=1000*Math.pow(1+r/100,t),n=Math.max(1,Math.round(v/1000)),b=$('d'+r);while(b.children.length<n)b.appendChild(document.createElement('i'));while(b.children.length>n)b.lastChild.remove();$('v'+r).textContent=usd(v)}};
-player($('dPlay'),draw,36,7000,$('tri'))}
+for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="${B+25}" fill="#d6ebe0" font-size="${W<500?13:16}" text-anchor="${y==0?'start':y==T?'end':'middle'}">Year ${y}</text>`;svg.innerHTML=s};
+const size=()=>{W=box.clientWidth;B=box.clientHeight-32;svg.setAttribute('viewBox',`0 0 ${W} ${B+32}`);draw(now)};size();new ResizeObserver(size).observe(box);
+const stop=player(btn,draw,T,6500,svg);range.oninput=e=>{stop();draw(+e.target.value)}}
+growth($('hero'),$('hPlay'),$('hR'),[[.08,'#ffc93c']],(t,p,[v])=>{$('hTot').textContent=usd(v);$('hPut').textContent=usd(p);$('hGro').textContent=usd(Math.max(0,v-p));$('hYr').textContent=Math.round(t)});
+growth($('cmp'),$('cPlay'),$('cR'),[[.12,'#f98455','12%'],[.08,'#ffc93c','8%'],[.04,'#5aa6f5','4%']],(t,p,v)=>{$('cYr').textContent=Math.round(t);$('cPut').textContent=usd(p);['c12','c8','c4'].forEach((k,i)=>$(k).textContent=usd(v[i]))});
 // Race
 {const mya=a=>a<=32?fv(0,200,.08,a-22):fv(0,200,.08,10)*Math.pow(1.08,a-32),leo=a=>a<=32?0:fv(0,200,.08,a-32),X=a=>(a-22)/40*1000,Y=v=>285-v/mya(62)*270;
 const draw=t=>{const a=22+t;$('mV').textContent=usd(mya(a));$('lV').textContent=usd(leo(a));$('rA').textContent=Math.floor(a);
