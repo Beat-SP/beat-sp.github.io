@@ -13,3 +13,16 @@ html{scroll-padding-top:var(--bsp-h)}
 #bsp-nav a:focus-visible{outline:3px solid #ffc93c;outline-offset:-3px}
 @media(max-width:560px){#bsp-nav>div{padding:0 14px;gap:10px}#bsp-nav .bsp-logo{font-size:17px}#bsp-nav .bsp-links{gap:12px}#bsp-nav a{font-size:14px}}
 @media print{#bsp-nav{position:static}.bsp-space{display:none}}
+/* Analytics choice */
+body{padding-bottom:var(--bsp-c,0px)!important}
+#bsp-consent{position:fixed;inset:auto 0 0;z-index:1001;background:#fff;color:#11261d;border-top:1px solid #b5cbbf;font:15px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+#bsp-consent>div{max-width:1080px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+#bsp-consent p{margin:0;max-width:none;flex:1 1 280px}
+#bsp-consent a{color:#0b5d3f}
+#bsp-consent span{display:flex;gap:10px}
+#bsp-consent button{font:inherit;font-weight:700;padding:8px 18px;border:2px solid #0b5d3f;border-radius:10px;background:#fff;color:#0b5d3f;cursor:pointer}
+#bsp-consent button:hover{background:#eef6f1}
+.bsp-priv{text-align:center;font:14px/1.4 system-ui,sans-serif;margin:24px 0;opacity:.8}
+.bsp-priv a{color:inherit}
+#bsp-consent em{font-style:normal}
+@media(max-width:560px){#bsp-consent>div{flex-wrap:nowrap;padding:8px 14px;gap:12px}#bsp-consent p{flex:1 1 0;font-size:14px}#bsp-consent em{display:none}#bsp-consent button{padding:8px 11px;font-size:14px}#bsp-consent span{gap:8px}}

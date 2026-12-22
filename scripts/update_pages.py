@@ -29,7 +29,7 @@ def nav(page):
     # The signals page has its own sticky ticker list, which must sit below the menu.
     extra = ("<style>@media(min-width:821px){.tabs{top:calc(var(--bsp-h) + 12px)!important;"
              "max-height:calc(100vh - var(--bsp-h) - 24px)!important}}</style>" if page == "stock-exit-rules" else "")
-    return ('<link rel="stylesheet" href="nav.css">' + extra
+    return ('<link rel="stylesheet" href="nav.css"><script src="analytics.js" defer></script>' + extra
             + '<div class="bsp-space"></div><nav id="bsp-nav" aria-label="Beat-SP"><div>'
             + f'<a class="bsp-logo" href="./">Beat-SP</a><div class="bsp-links">{links}</div></div></nav>')
 
