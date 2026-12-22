@@ -150,8 +150,9 @@ let s=`<line x1="0" x2="${W}" y1="${B}" y2="${B}" stroke="#5f9f84"/>`;
 if(t>0){const gap=rates.length>1?' stroke="#0b5d3f" stroke-width="1.5"':'';
 for(const [r,c] of rates)s+=`<path fill="${c}"${gap} d="M0 ${B}L${pts(f(r),0,t,X,Y)}L${X(t)} ${B}Z"/>`;
 s+=`<path fill="#7fc8a5"${gap} d="M0 ${B}L0 ${Y(start)}L${X(t)} ${Y(p)}L${X(t)} ${B}Z"/>`;
-rates.forEach((r,i)=>{const y=Y(v[i]);s+=`<circle cx="${X(t)}" cy="${y}" r="${gap?7:9}" fill="#fff"${gap}/>`;
-if(r[2]&&(i?y-Y(v[i-1]):B-y)>20&&X(t)>60)s+=`<text x="${X(t)-13}" y="${y-(i?4:-5)}" font-size="16" font-weight="700" text-anchor="end" fill="#fff" stroke="#0b5d3f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${i&&i+1<v.length&&Y(v[i+1])-y<=20?rates[i+1][2]+' and ':''}${r[2]}</text>`})}
+rates.forEach((r,i)=>{const y=Y(v[i]);s+=`<circle cx="${X(t)}" cy="${y}" r="${gap?7:9}" fill="#fff"${gap}/>`;});
+// Labels follow the dots; stacked upward so they never overlap, and on the right of the dot until there is room on the left
+let ly=B+14;for(let i=rates.length-1;i>=0;i--)if(rates[i][2]){ly=Math.min(Y(v[i])+(i?-4:5),ly-18);const L=X(t)>150;s+=`<text x="${X(t)+(L?-13:13)}" y="${ly}" font-size="${W<500?14:16}" font-weight="700" text-anchor="${L?'end':'start'}" fill="#fff" stroke="#0b5d3f" stroke-width="4" stroke-linejoin="round" paint-order="stroke" style="font-variant-numeric:tabular-nums">${rates[i][2]}: ${usd(v[i])}</text>`}}
 for(let y=0;y<=T;y++)s+=`<line x1="${X(y)}" x2="${X(y)}" y1="${B}" y2="${B+(y%10?5:9)}" stroke="#d6ebe0" stroke-width="${y%10?1:2}"/>`;
 for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="${B+25}" fill="#d6ebe0" font-size="${W<500?13:16}" text-anchor="${y==0?'start':y==T?'end':'middle'}">Year ${y}</text>`;svg.innerHTML=s};
 const size=()=>{W=box.clientWidth;B=box.clientHeight-32;svg.setAttribute('viewBox',`0 0 ${W} ${B+32}`);draw(now)};size();new ResizeObserver(size).observe(box);
