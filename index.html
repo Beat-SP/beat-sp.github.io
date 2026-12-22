@@ -57,7 +57,7 @@ button:hover,.btn:hover{filter:brightness(.95)}
 .pages .go{font-weight:700;color:var(--put);white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:14px;color:var(--mut)}
 footer p{max-width:90ch}
-@media(max-width:760px){section{padding:46px 0}#race text{font-size:36px;transform:translateY(16px)}#race{margin-bottom:22px}.hero .nums{gap:8px 28px}.plot{min-height:76px}.panel .nums{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.calc{grid-template-columns:1fr;gap:24px}.pages a{grid-template-columns:72px 1fr;gap:16px}.pages .go{grid-column:2}}
+@media(max-width:760px){section{padding:46px 0}#race text{font-size:36px;transform:translateY(16px)}#race{margin-bottom:22px}.hero .nums{gap:8px 28px}.plot{min-height:76px}.panel .nums{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.panel .nums span{white-space:nowrap;gap:6px}.calc{grid-template-columns:1fr;gap:24px}.pages a{grid-template-columns:72px 1fr;gap:16px}.pages .go{grid-column:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -79,21 +79,21 @@ footer p{max-width:90ch}
 
 <section id="compounding" data-track="compare_returns"><div class="w">
 <h2>A few extra percent changes everything</h2>
-<p class="mut" style="max-width:96ch">Three people each invest $1,000 once, at the very beginning. They never add another dollar and wait 40 years. The only difference is how much their money grows each year: 4%, 8% or 12%.</p>
+<p class="mut" style="max-width:96ch">Three people each invest $1,000 once, at the very beginning. They never add another dollar and wait 40 years. The only difference is how much their money grows each year: 8%, 12% or 25%.</p>
 <div class="panel">
 <div class="after">After <b id="cYr">40</b> years</div>
 <div class="nums" aria-live="off">
 <div><b id="cPut">$1,000</b><span><i class="sw" style="background:#7fc8a5"></i>Your investment</span></div>
-<div><b id="c4">$4,801</b><span><i class="sw" style="background:#5aa6f5"></i>Total at 4% a year</span></div>
 <div><b id="c8">$21,725</b><span><i class="sw" style="background:#ffc93c"></i>Total at 8% a year</span></div>
 <div><b id="c12">$93,051</b><span><i class="sw" style="background:#f98455"></i>Total at 12% a year</span></div>
+<div><b id="c25">$7,523,164</b><span><i class="sw" style="background:#5aa6f5"></i>Total at 25% a year</span></div>
 </div>
-<div class="plot"><svg id="cmp" role="img" aria-label="Chart: a single $1,000 investment grows over 40 years to about $4,800 at 4% a year, $21,700 at 8% and $93,100 at 12%."></svg></div>
+<div class="plot"><svg id="cmp" role="img" aria-label="Chart: a single $1,000 investment grows over 40 years to about $21,700 at 8% a year, $93,100 at 12% and $7.5 million at 25%."></svg></div>
 <div class="ctl"><button id="cPlay">Replay</button><label>Drag through the years<input id="cR" type="range" min="0" max="40" step="0.1" value="40"></label></div>
 </div>
-<p style="margin-top:20px">12% is only three times 4%, but it ends with more than 19 times the money. Each year's growth gets added in and grows too, so a small difference keeps getting bigger.</p>
+<p style="margin-top:20px">25% is only about three times 8%, but it ends with more than 340 times the money. Each year's growth gets added in and grows too, so a small difference keeps getting bigger.</p>
 <p class="small mut"><b>A shortcut to remember:</b> divide 72 by the yearly return to estimate how many years money takes to double. At 8%, that's about 9 years.</p>
-<p class="small mut"><b>Keep in mind:</b> higher returns usually come with bigger drops along the way, and very few investments keep up 12% a year for 40 years.</p>
+<p class="small mut"><b>Keep in mind:</b> 25% a year for 40 years is a math example, not something to expect. Even Warren Buffett, one of the most successful investors ever, averaged about 20% a year. Higher returns usually come with bigger drops along the way.</p>
 </div></section>
 
 <section class="soft" data-track="early_start"><div class="w">
@@ -151,13 +151,13 @@ if(t>0){const gap=rates.length>1?' stroke="#0b5d3f" stroke-width="1.5"':'';
 for(const [r,c] of rates)s+=`<path fill="${c}"${gap} d="M0 ${B}L${pts(f(r),0,t,X,Y)}L${X(t)} ${B}Z"/>`;
 s+=`<path fill="#7fc8a5"${gap} d="M0 ${B}L0 ${Y(start)}L${X(t)} ${Y(p)}L${X(t)} ${B}Z"/>`;
 rates.forEach((r,i)=>{const y=Y(v[i]);s+=`<circle cx="${X(t)}" cy="${y}" r="${gap?7:9}" fill="#fff"${gap}/>`;
-if(r[2]&&(i?y-Y(v[i-1]):B-y)>20&&X(t)>60)s+=`<text x="${X(t)-13}" y="${y-(i?4:-5)}" font-size="16" font-weight="700" text-anchor="end" fill="${i?'#11261d':'#fff'}">${r[2]}</text>`})}
+if(r[2]&&(i?y-Y(v[i-1]):B-y)>20&&X(t)>60)s+=`<text x="${X(t)-13}" y="${y-(i?4:-5)}" font-size="16" font-weight="700" text-anchor="end" fill="#fff" stroke="#0b5d3f" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${i&&i+1<v.length&&Y(v[i+1])-y<=20?rates[i+1][2]+' and ':''}${r[2]}</text>`})}
 for(let y=0;y<=T;y++)s+=`<line x1="${X(y)}" x2="${X(y)}" y1="${B}" y2="${B+(y%10?5:9)}" stroke="#d6ebe0" stroke-width="${y%10?1:2}"/>`;
 for(let y=0;y<=T;y+=10)s+=`<text x="${X(y)}" y="${B+25}" fill="#d6ebe0" font-size="${W<500?13:16}" text-anchor="${y==0?'start':y==T?'end':'middle'}">Year ${y}</text>`;svg.innerHTML=s};
 const size=()=>{W=box.clientWidth;B=box.clientHeight-32;svg.setAttribute('viewBox',`0 0 ${W} ${B+32}`);draw(now)};size();new ResizeObserver(size).observe(box);
 const stop=player(btn,draw,T,6500,svg);range.oninput=e=>{stop();draw(+e.target.value)}}
 growth($('hero'),$('hPlay'),$('hR'),0,100,[[.08,'#ffc93c']],(t,p,[v])=>{$('hTot').textContent=usd(v);$('hPut').textContent=usd(p);$('hGro').textContent=usd(Math.max(0,v-p));$('hYr').textContent=Math.round(t)});
-growth($('cmp'),$('cPlay'),$('cR'),1000,0,[[.12,'#f98455','12%'],[.08,'#ffc93c','8%'],[.04,'#5aa6f5','4%']],(t,p,v)=>{$('cYr').textContent=Math.round(t);$('cPut').textContent=usd(p);['c12','c8','c4'].forEach((k,i)=>$(k).textContent=usd(v[i]))});
+growth($('cmp'),$('cPlay'),$('cR'),1000,0,[[.25,'#5aa6f5','25%'],[.12,'#f98455','12%'],[.08,'#ffc93c','8%']],(t,p,v)=>{$('cYr').textContent=Math.round(t);$('cPut').textContent=usd(p);['c25','c12','c8'].forEach((k,i)=>$(k).textContent=usd(v[i]))});
 // Race
 {const mya=a=>a<=32?fv(0,200,.08,a-22):fv(0,200,.08,10)*Math.pow(1.08,a-32),leo=a=>a<=32?0:fv(0,200,.08,a-32),X=a=>(a-22)/40*1000,Y=v=>285-v/mya(62)*270;
 const draw=t=>{const a=22+t;$('mV').textContent=usd(mya(a));$('lV').textContent=usd(leo(a));$('rA').textContent=Math.floor(a);
