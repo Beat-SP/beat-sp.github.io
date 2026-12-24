@@ -21,6 +21,9 @@ PRIVATE += [re.escape(w.strip()) for w in os.environ.get("BLOCK_WORDS", "").spli
 LINKS = [("./#compounding", "Learn"), ("./#goal", "Goal"), ("stock-trend-metrics.html", "Metrics"),
          ("stock-trend-graph.html", "Chart"), ("stock-exit-rules.html", "Signals")]
 
+CREDIT = ('<p class="bsp-credit" style="margin:10px 0 0;padding:0 16px;color:var(--mut);font-size:13px;text-align:center">'
+          "Data collected by Claude Agent from stockanalysis.com, Yahoo Finance and company reports.</p>")
+
 
 def nav(page):
     """The shared menu, styled by nav.css. index.html holds the same markup."""
@@ -54,6 +57,11 @@ def build(name, path):
         html, n = re.subn(r"</head>\s*<body[^>]*>", lambda m: m[0] + nav(name), html, count=1, flags=re.I)
         if n != 1:
             raise ValueError(f"{name}: could not find the page body")
+        if name == "stock-exit-rules":
+            # Name the data sources at the end of the page header. A changed layout must not stop the daily update.
+            html, n = re.subn(r"</header>", lambda m: CREDIT + m[0], html, count=1)
+            if n != 1:
+                print(f"{name}: WARNING: no page header, so the data credit line was not added")
         return html
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'
