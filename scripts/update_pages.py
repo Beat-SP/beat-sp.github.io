@@ -22,6 +22,7 @@ LINKS = [("./#compounding", "Learn"), ("./#goal", "Goal"), ("stock-trend-metrics
          ("stock-trend-graph.html", "Chart"), ("stock-validation-rules.html", "Rules")]
 
 
+ICON = '<link rel="icon" href="icon.svg" type="image/svg+xml">'
 # The fonts every page shares. nav.css sets them for the menu and the main page.
 FONTS = ("Manrope", "Playfair Display")
 FONT_FILES = ("fonts/manrope.woff2", "fonts/playfair-display-500.woff2")
@@ -69,12 +70,12 @@ def build(name, path):
         if re.search(p, html, re.I):
             raise ValueError(f"{name}: {path.name} contains possible private text (pattern {p})")
     if re.match(r"\s*<!doctype", html, re.I):
-        html, n = re.subn(r"</head>\s*<body[^>]*>", lambda m: m[0] + nav(name), html, count=1, flags=re.I)
+        html, n = re.subn(r"</head>\s*<body[^>]*>", lambda m: ICON + m[0] + nav(name), html, count=1, flags=re.I)
         if n != 1:
             raise ValueError(f"{name}: could not find the page body")
         return html
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">' + ICON + '</head><body>'
             + nav(name) + html + "</body></html>\n")
 
 
