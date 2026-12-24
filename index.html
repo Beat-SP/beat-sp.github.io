@@ -6,17 +6,19 @@
 <title>Beat-SP: see what your money can become</title>
 <meta name="description" content="Beat-SP helps the next generation save, invest and build long-term wealth. Watch compound interest work, find the return your goal needs, then explore stock data.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b5d3f'/><path d='M6 24C16 24 22 18 26 7' stroke='%23ffc93c' stroke-width='4' fill='none' stroke-linecap='round'/></svg>">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/playfair-display-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="nav.css">
 <style>
 :root{color-scheme:light;--ink:#11261d;--mut:#50645a;--bg:#fff;--soft:#eef6f1;--line:#d5e3da;--put:#0b5d3f;--grow:#ffc93c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--bsp-body)}
 .w{max-width:1080px;margin:0 auto;padding:0 22px}
 a{color:var(--put)}
 :focus-visible{outline:3px solid var(--grow);outline-offset:3px}
-h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-.03em;margin:0 0 16px;max-width:15ch;text-wrap:balance}
-h2{font-size:clamp(27px,3.8vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h1,h2,h3{font-family:var(--bsp-head);font-weight:500;letter-spacing:0}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.08;margin:0 0 16px;max-width:15ch;text-wrap:balance}
+h2{font-size:clamp(27px,3.8vw,40px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
 h3{font-size:21px;margin:0 0 6px;line-height:1.25}
 p{margin:0 0 14px;max-width:64ch}
 .mut{color:var(--mut)}.small{font-size:14px}
@@ -25,7 +27,7 @@ section{padding:64px 0}
 /* The green section always fills exactly one window; the chart takes whatever height is left. */
 .hero{background:var(--put);color:#fff;padding:clamp(16px,3.6vh,44px) 0 clamp(14px,2.6vh,30px);min-height:calc(100vh - var(--bsp-h) - var(--bsp-c,0px));min-height:calc(100svh - var(--bsp-h) - var(--bsp-c,0px));display:flex}
 .hero>.w{width:100%;display:flex;flex-direction:column}
-.hero h1{max-width:none;font-size:clamp(30px,min(5.4vw,8.4vh),64px);margin-bottom:clamp(6px,1.4vh,16px)}
+.hero h1{max-width:none;font-size:clamp(30px,min(4.7vw,8.4vh),51px);margin-bottom:clamp(6px,1.4vh,16px)}
 .hero p{margin-bottom:0;max-width:80ch}
 .hero p{color:#d6ebe0}
 .stage{margin-top:clamp(10px,2.6vh,28px);flex:1;display:flex;flex-direction:column}
@@ -53,7 +55,7 @@ button:hover,.btn:hover{filter:brightness(.95)}
 .pages{border-top:1px solid var(--line);margin-top:24px}
 .pages a{display:grid;grid-template-columns:120px 1fr auto;gap:26px;align-items:center;padding:24px 8px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .pages a:hover{background:var(--soft)}
-.pages p{margin:0;color:var(--mut)}
+.pages p{margin:0;max-width:none;color:var(--mut)}
 .pages .go{font-weight:700;color:var(--put);white-space:nowrap}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;font-size:14px;color:var(--mut)}
 footer p{max-width:90ch}

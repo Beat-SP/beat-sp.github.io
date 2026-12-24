@@ -1,9 +1,12 @@
+/* The dashboards' two fonts, hosted here so no other site is contacted. */
+@font-face{font-family:"BSP Manrope";font-weight:400 800;font-display:swap;src:url("fonts/manrope.woff2") format("woff2")}
+@font-face{font-family:"BSP Playfair";font-weight:500;font-display:swap;src:url("fonts/playfair-display-500.woff2") format("woff2")}
 /* The one menu bar used on every Beat-SP page. */
-:root{--bsp-h:56px}
+:root{--bsp-h:56px;--bsp-body:"BSP Manrope",Manrope,system-ui,sans-serif;--bsp-head:"BSP Playfair","Playfair Display",Georgia,serif}
 html{scroll-padding-top:var(--bsp-h)}
 .bsp-space{height:var(--bsp-h)}
 #bsp-nav,#bsp-nav *{box-sizing:border-box;margin:0;letter-spacing:normal}
-#bsp-nav{position:fixed;inset:0 0 auto;z-index:1000;height:var(--bsp-h);background:#084a32;border-bottom:1px solid #2f7a5b;font:600 15px/1.2 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+#bsp-nav{position:fixed;inset:0 0 auto;z-index:1000;height:var(--bsp-h);background:#084a32;border-bottom:1px solid #2f7a5b;font:600 15px/1.2 var(--bsp-body)}
 #bsp-nav>div{max-width:1080px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 #bsp-nav a{color:#fff;text-decoration:none;white-space:nowrap}
 #bsp-nav .bsp-logo{font-size:21px;font-weight:800}
@@ -15,14 +18,14 @@ html{scroll-padding-top:var(--bsp-h)}
 @media print{#bsp-nav{position:static}.bsp-space{display:none}}
 /* Analytics choice */
 body{padding-bottom:var(--bsp-c,0px)!important}
-#bsp-consent{position:fixed;inset:auto 0 0;z-index:1001;background:#fff;color:#11261d;border-top:1px solid #b5cbbf;font:15px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+#bsp-consent{position:fixed;inset:auto 0 0;z-index:1001;background:#fff;color:#11261d;border-top:1px solid #b5cbbf;font:15px/1.4 var(--bsp-body)}
 #bsp-consent>div{max-width:1080px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
 #bsp-consent p{margin:0;max-width:none;flex:1 1 280px}
 #bsp-consent a{color:#0b5d3f}
 #bsp-consent span{display:flex;gap:10px}
 #bsp-consent button{font:inherit;font-weight:700;padding:8px 18px;border:2px solid #0b5d3f;border-radius:10px;background:#fff;color:#0b5d3f;cursor:pointer}
 #bsp-consent button:hover{background:#eef6f1}
-.bsp-priv{text-align:center;font:14px/1.4 system-ui,sans-serif;margin:24px 0;opacity:.8}
+.bsp-priv{text-align:center;font:14px/1.4 var(--bsp-body);margin:24px 0;opacity:.8}
 .bsp-priv a{color:inherit}
 #bsp-consent em{font-style:normal}
 @media(max-width:560px){#bsp-consent>div{flex-wrap:nowrap;padding:8px 14px;gap:12px}#bsp-consent p{flex:1 1 0;font-size:14px}#bsp-consent em{display:none}#bsp-consent button{padding:8px 11px;font-size:14px}#bsp-consent span{gap:8px}}
