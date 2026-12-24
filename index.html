@@ -109,24 +109,24 @@ footer p{max-width:90ch}
 
 <section id="goal" data-track="goal"><div class="w">
 <h2>What return does your goal need?</h2>
-<p class="mut">Set your plan. We'll work out the yearly growth rate (CAGR) that would get you there.</p>
+<p class="mut" style="max-width:none">Enter your goal, your contributions and the number of years. The calculator estimates the annual rate of return, also called the compound annual growth rate (CAGR), required to reach it.</p>
 <div class="calc"><div>
 <label>Goal <output id="oG"></output><input id="iG" type="range" min="10000" max="5000000" step="10000" value="1000000"></label>
-<label>Starting with <output id="oS"></output><input id="iS" type="range" min="0" max="50000" step="500" value="1000"></label>
-<label>Adding each month <output id="oM"></output><input id="iM" type="range" min="0" max="2000" step="25" value="250"></label>
-<label>Years to grow <output id="oY"></output><input id="iY" type="range" min="1" max="45" step="1" value="40"></label>
-</div><div class="ans" aria-live="polite"><div>You'd need about</div><div class="r" id="need"></div><p id="needT"></p><a class="btn" href="stock-trend-metrics.html">Compare with stock CAGRs</a></div></div>
+<label>Initial investment <output id="oS"></output><input id="iS" type="range" min="0" max="50000" step="500" value="1000"></label>
+<label>Monthly contribution <output id="oM"></output><input id="iM" type="range" min="0" max="2000" step="25" value="250"></label>
+<label>Number of years <output id="oY"></output><input id="iY" type="range" min="1" max="45" step="1" value="40"></label>
+</div><div class="ans" aria-live="polite"><div>Required annual rate of return</div><div class="r" id="need"></div><p id="needT"></p><a class="btn" href="stock-trend-metrics.html">Compare with stock CAGRs</a></div></div>
 </div></section>
 
 <section id="stocks" class="soft" data-track="stock_list"><div class="w">
 <h2>Now look at real stocks</h2>
-<p class="mut">Take the return you need and see how stocks and funds have actually behaved. AI agents help prepare these pages after the US market closes.</p>
+<p class="mut" style="max-width:none">Compare your required rate of return with the historical performance of individual stocks and funds. AI agents help prepare these pages after the US market closes.</p>
 <div class="pages">
-<a href="stock-trend-metrics.html"><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="#0b5d3f"><rect y="4" width="34" height="10" rx="3"/><rect y="27" width="34" height="10" rx="3"/><rect y="50" width="34" height="10" rx="3"/></g><g fill="#ffc93c"><rect x="44" y="4" width="72" height="10" rx="3"/><rect x="44" y="27" width="48" height="10" rx="3"/><rect x="44" y="50" width="27" height="10" rx="3"/></g></svg><div><h3>Stock trend metrics</h3><p>Sort by 3, 5 and 10-year CAGR, forward P/E, PEGY and dividend yield. <span data-p="stock-trend-metrics"></span></p></div><span class="go">See metrics</span></a>
-<a href="stock-trend-graph.html"><svg viewBox="0 0 120 64" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 56 30 46 52 50 80 24 116 6" stroke="#d99f00"/><path d="M4 58 34 54 62 42 88 44 116 30" stroke="#0b5d3f"/></svg><div><h3>Stock growth chart</h3><p>Compare price growth over any range from one day to 20 years. <span data-p="stock-trend-graph"></span></p></div><span class="go">Open chart</span></a>
-<a href="stock-exit-rules.html"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M4 44 28 50 58 16 86 34 116 18" fill="none" stroke="#0b5d3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="50" r="8" fill="#ffc93c"/><circle cx="58" cy="16" r="8" fill="#c8452f"/></svg><div><h3>Entry and exit signals</h3><p>See which fixed rules each stock meets today, and why. <span data-p="stock-exit-rules"></span></p></div><span class="go">View signals</span></a>
+<a href="stock-trend-metrics.html"><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="#0b5d3f"><rect y="4" width="34" height="10" rx="3"/><rect y="27" width="34" height="10" rx="3"/><rect y="50" width="34" height="10" rx="3"/></g><g fill="#ffc93c"><rect x="44" y="4" width="72" height="10" rx="3"/><rect x="44" y="27" width="48" height="10" rx="3"/><rect x="44" y="50" width="27" height="10" rx="3"/></g></svg><div><h3>Stock trend metrics</h3><p>Sort stocks and funds by 3, 5 and 10-year CAGR, forward P/E, PEGY and dividend yield. <span data-p="stock-trend-metrics"></span></p></div><span class="go">See metrics</span></a>
+<a href="stock-trend-graph.html"><svg viewBox="0 0 120 64" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 56 30 46 52 50 80 24 116 6" stroke="#d99f00"/><path d="M4 58 34 54 62 42 88 44 116 30" stroke="#0b5d3f"/></svg><div><h3>Stock growth chart</h3><p>Compare price growth over any period from one day to 20 years. <span data-p="stock-trend-graph"></span></p></div><span class="go">Open chart</span></a>
+<a href="stock-exit-rules.html"><svg viewBox="0 0 120 64" aria-hidden="true"><path d="M4 44 28 50 58 16 86 34 116 18" fill="none" stroke="#0b5d3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="50" r="8" fill="#ffc93c"/><circle cx="58" cy="16" r="8" fill="#c8452f"/></svg><div><h3>Entry and exit signals</h3><p>Review which fixed rules each stock currently meets, and the reasons. <span data-p="stock-exit-rules"></span></p></div><span class="go">View signals</span></a>
 </div>
-<p class="small mut" style="margin-top:20px"><b>Before you pick by CAGR:</b> it describes the past. Stocks with the highest past growth can also fall the furthest, and few keep that pace for decades. Spreading money across many companies lowers the risk of one bad pick.</p>
+<p class="small mut" style="margin-top:20px"><b>Important:</b> CAGR describes past performance only. Stocks with the highest past growth can also experience the largest declines, and few sustain that growth for decades. Diversifying across many companies reduces the effect of any single poor investment.</p>
 </div></section>
 </main>
 <footer><div class="w">
@@ -169,11 +169,11 @@ s+=`<g fill="none" stroke-width="6" stroke-linecap="round"><path stroke="#d99f00
 player($('rPlay'),draw,40,6500,$('race'))}
 // Goal
 function calc(){const G=+$('iG').value,S=+$('iS').value,M=+$('iM').value,Yr=+$('iY').value;$('oG').textContent=usd(G);$('oS').textContent=usd(S);$('oM').textContent=usd(M);$('oY').textContent=Yr;
-let big,t;if(S+M*12*Yr>=G){big='0%';t='Your saving alone reaches this goal. Any growth is a bonus.'}
-else if(S+M===0){big='N/A';t='Add a starting amount or a monthly amount to begin.'}
-else if(fv(S,M,1,Yr)<G){big='100%+';t='That is not a realistic plan. Give it more years, add more each month, or lower the goal.'}
+let big,t;if(S+M*12*Yr>=G){big='0%';t='Your contributions alone are enough to reach this goal. Any returns would be in addition to it.'}
+else if(S+M===0){big='N/A';t='Enter an initial investment or a monthly contribution to begin.'}
+else if(fv(S,M,1,Yr)<G){big='100%+';t='This plan is not realistic. Consider allowing more years, increasing the monthly contribution or lowering the goal.'}
 else{let a=0,b=1;for(let k=0;k<60;k++){const c=(a+b)/2;fv(S,M,c,Yr)<G?a=c:b=c}big=(b*100).toFixed(1)+'%';
-t=b<=.05?'a year. A modest target. More time or saving means you can take less risk.':b<=.10?'a year. Around or below the US stock market\u2019s long-run average of roughly 10% before inflation, which included some very bad years.':b<=.15?'a year. Above the US stock market\u2019s long-run average. Possible, but far from certain. More time or saving would lower it.':'a year. Very few investments keep this up for long. Try more years or a bigger monthly amount first.'}
+t=b<=.05?'This is a modest target. Allowing more years or contributing more would lower the required return further.':b<=.10?'This is near or below the long-term average annual return of the US stock market, which is roughly 10% before inflation. That average includes years with significant losses.':b<=.15?'This is above the long-term average annual return of the US stock market. It is possible, but far from certain. Allowing more years or contributing more would lower the required return.':'Very few investments sustain this return over long periods. Consider allowing more years or increasing the monthly contribution first.'}
 $('need').textContent=big;$('needT').textContent=t}
 ['iG','iS','iM','iY'].forEach(i=>$(i).oninput=calc);calc();
 fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(s=>document.querySelectorAll('[data-p]').forEach(e=>{const d=s[e.dataset.p];if(d)e.textContent='Updated '+new Date(d.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'.'})).catch(()=>{});
