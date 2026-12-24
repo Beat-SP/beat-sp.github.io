@@ -22,6 +22,24 @@ LINKS = [("./#compounding", "Learn"), ("./#goal", "Goal"), ("stock-trend-metrics
          ("stock-trend-graph.html", "Chart"), ("stock-validation-rules.html", "Rules")]
 
 
+# The fonts every page shares. nav.css sets them for the menu and the main page.
+FONTS = ("Manrope", "Playfair Display")
+FONT_FILES = ("fonts/manrope.woff2", "fonts/playfair-display-500.woff2")
+
+
+def font_warnings(name, html):
+    """A report that stops using a shared font no longer matches the main page."""
+    css = re.sub(r"@font-face\s*\{[^}]*\}", "", html)
+    return [f"WARNING: {name} no longer uses the site font {f}" for f in FONTS
+            if not re.search(r"font[\w-]*\s*:[^;{}]*" + f, css)]
+
+
+def site_font_warnings(site):
+    css = (site / "nav.css").read_text(encoding="utf-8")
+    return [f"WARNING: the site font file {f} is missing or not used by nav.css" for f in FONT_FILES
+            if f not in css or not (site / f).is_file()]
+
+
 def nav(page):
     """The shared menu, styled by nav.css. index.html holds the same markup."""
     links = "".join(f'<a href="{h}"' + (' aria-current="page"' if h == f"{page}.html" else "") + f">{t}</a>"
@@ -74,6 +92,10 @@ def main():
         status[name] = {"date": stamp[:10], "stamp": stamp}
         age = (datetime.now() - datetime.strptime(stamp, "%Y-%m-%d-%H%M%S")).days
         print(f"{name}: {path.name}" + (f"  WARNING: {age} days old" if age > 4 else ""))
+        for w in font_warnings(name, out[name]):
+            print(w)
+    for w in site_font_warnings(site):
+        print(w)
     for name, html in out.items():
         (site / f"{name}.html").write_text(html, encoding="utf-8")
     status_file.write_text(json.dumps(status, indent=1) + "\n")
