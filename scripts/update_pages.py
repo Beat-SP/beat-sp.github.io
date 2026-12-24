@@ -11,7 +11,7 @@ from pathlib import Path
 PAGES = {
     "stock-trend-metrics": ("Stock Trend Metrics", 5_000),
     "stock-trend-graph": ("Stock Trend Graph", 200_000),
-    "stock-exit-rules": ("Stock Exit Rules", 20_000),
+    "stock-validation-rules": ("Stock Validation Rules", 20_000),
 }
 # Text that must never reach the public site.
 PRIVATE = [r"/Users/", r"[\w.+-]+@[\w-]+\.(?:com|net|org|edu|io)\b", r"CloudStorage",
@@ -19,16 +19,16 @@ PRIVATE = [r"/Users/", r"[\w.+-]+@[\w-]+\.(?:com|net|org|edu|io)\b", r"CloudStor
 # More blocked words, comma separated, kept out of this public file.
 PRIVATE += [re.escape(w.strip()) for w in os.environ.get("BLOCK_WORDS", "").split(",") if w.strip()]
 LINKS = [("./#compounding", "Learn"), ("./#goal", "Goal"), ("stock-trend-metrics.html", "Metrics"),
-         ("stock-trend-graph.html", "Chart"), ("stock-exit-rules.html", "Signals")]
+         ("stock-trend-graph.html", "Chart"), ("stock-validation-rules.html", "Rules")]
 
 
 def nav(page):
     """The shared menu, styled by nav.css. index.html holds the same markup."""
     links = "".join(f'<a href="{h}"' + (' aria-current="page"' if h == f"{page}.html" else "") + f">{t}</a>"
                     for h, t in LINKS)
-    # The signals page has its own sticky ticker list, which must sit below the menu.
+    # The rules page has its own sticky ticker list, which must sit below the menu.
     extra = ("<style>@media(min-width:821px){.tabs{top:calc(var(--bsp-h) + 12px)!important;"
-             "max-height:calc(100vh - var(--bsp-h) - 24px)!important}}</style>" if page == "stock-exit-rules" else "")
+             "max-height:calc(100vh - var(--bsp-h) - 24px)!important}}</style>" if page == "stock-validation-rules" else "")
     return ('<link rel="stylesheet" href="nav.css"><script src="analytics.js" defer></script>' + extra
             + '<div class="bsp-space"></div><nav id="bsp-nav" aria-label="Beat-SP"><div>'
             + f'<a class="bsp-logo" href="./">Beat-SP</a><div class="bsp-links">{links}</div></div></nav>')

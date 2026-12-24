@@ -52,7 +52,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const anim={hPlay:'monthly_saving',cPlay:'compare_returns',rPlay:'early_start'}[b.id];
   if(anim)return track('animation_replay',{animation:anim});
-  if(page==='stock-exit-rules'&&b.dataset.t)return track('ticker_select',{ticker:b.dataset.t,source_page:'signals'});
+  if(page==='stock-validation-rules'&&b.dataset.t)return track('ticker_select',{ticker:b.dataset.t,source_page:'rules'});
   if(page==='stock-trend-graph'){
     if(b.classList.contains('wg-chip'))return track('ticker_select',{ticker:b.textContent.trim(),source_page:'chart'});
     if(b.dataset.r)return track('chart_range',{range:b.dataset.r});
