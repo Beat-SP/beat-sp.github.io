@@ -4,10 +4,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--mut:#86868b;--line:#e5e5ea;--gain:#248a3d;--loss:#d70015;--gray:#8E8E93;--hdr:#fafafa;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:#2c2c2e;--gain:#30d158;--loss:#ff453a;--hdr:#161618;color-scheme:dark}}
+:root{--bg:#121314;--card:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--line:#2c2c2e;--gain:#30d158;--loss:#ff453a;--gray:#8E8E93;--hdr:#161618;color-scheme:dark}
+html,body{background:#121314}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;padding:20px 14px 40px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;padding:28px 14px 40px}
 .page{max-width:1180px;margin:0 auto}
 h1{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 4px;text-align:center}
 .hdr{color:var(--mut);font-size:13px;margin:0 0 16px;text-align:center}
@@ -76,7 +76,6 @@ td.sym,th.sym{text-align:left}
 
 <script>
 const COLS=["Symbol","Daily %","Price","Trend","YTD %","1yr %","3yr CAGR","5yr CAGR","10yr CAGR","Forward P/E","Div Yield"];
-// [sym, name, kind, daily%, price, 1M%, 3M%, 6M%, YTD%, 1yr%, 3yr CAGR%, 5yr CAGR%, 10yr CAGR%, fwdPE, div yield%]
 const ROWS=[
 ["VGT","Vanguard Information Technology","Fund",0.32,108.72,5.48,-12.95,-5.51,16.06,14.16,22.26,14.42,22.8,null,0.44],
 ["FTEC","Fidelity MSCI Information Technology","Fund",0.49,259.59,5.34,-13.14,-5.79,15.91,13.95,22.35,14.6,22.54,null,0.44],
