@@ -54,11 +54,13 @@ def nav(page):
 
 
 def newest(src, name):
-    pat = re.compile(re.escape(name) + r"-(\d{4}-\d{2}-\d{2}-\d{6})(?:-[A-Z]{2,4})?\.html")
-    found = [(m[1], p) for p in src.iterdir() if (m := pat.fullmatch(p.name))]
+    """The newest report. A "-rev" file is a correction: it wins over the original with the same time."""
+    pat = re.compile(re.escape(name) + r"-(\d{4}-\d{2}-\d{2}-\d{6})(?:-[A-Z]{2,4})?(-rev)?\.html")
+    found = [(m[1], bool(m[2]), p) for p in src.iterdir() if (m := pat.fullmatch(p.name))]
     if not found:
         raise ValueError(f"{name}: no dated file found")
-    return max(found)
+    stamp, _, path = max(found)
+    return stamp, path
 
 
 def build(name, path):
