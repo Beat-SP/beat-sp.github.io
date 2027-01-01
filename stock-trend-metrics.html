@@ -1,5 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="icon.svg" type="image/svg+xml"></head><body><link rel="stylesheet" href="nav.css"><script src="analytics.js" defer></script><div class="bsp-space"></div><nav id="bsp-nav" aria-label="Beat-SP"><div><a class="bsp-logo" href="./">Beat-SP</a><div class="bsp-links"><a href="./#compounding">Learn</a><a href="./#goal">Goal</a><a href="stock-trend-metrics.html" aria-current="page">Metrics</a><a href="stock-trend-graph.html">Chart</a><a href="stock-validation-rules.html">Rules</a></div></div></nav>
-<title>Stock Trend Metrics</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon.svg" type="image/svg+xml"></head><body><link rel="stylesheet" href="nav.css"><script src="analytics.js" defer></script><div class="bsp-space"></div><nav id="bsp-nav" aria-label="Beat-SP"><div><a class="bsp-logo" href="./">Beat-SP</a><div class="bsp-links"><a href="./#compounding">Learn</a><a href="./#goal">Goal</a><a href="stock-trend-metrics.html" aria-current="page">Metrics</a><a href="stock-trend-graph.html">Chart</a><a href="stock-validation-rules.html">Rules</a></div></div></nav><title>Stock Trend Metrics</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -42,7 +44,7 @@ td.sym,th.sym{text-align:left}
 </style>
 <div class="page">
 <h1>Stock Trend Metrics</h1>
-<p class="hdr">Prices as of Dec 30, 2026.</p>
+<p class="hdr">Prices as of Dec 31, 2026.</p>
 
 <div class="card">
 <div class="wrap">
@@ -72,11 +74,12 @@ td.sym,th.sym{text-align:left}
 <div class="card">
 <h2>Decliners &gt; 2%</h2>
 <ul>
-<li><b>VST</b> (−3.15%): No Dec 30 company news turned up. Likely driver: Texas grid and data-center worries, which have weighed on the stock for months after ERCOT pulled large-load data-center requests and merchant power prices stayed low.</li>
-<li><b>NVDA</b> (−2.73%): No Dec 30 company news turned up. Likely driver: lingering governance and export-control scrutiny (the internal board probe, the delayed 10-Q and China chip-shipment pauses); the stock is down roughly 30% in 2026.</li>
-<li><b>META</b> (−2.43%): No Dec 30 company news turned up. Likely driver: AI-spending worries and broad tech weakness; the stock has been choppy into year-end.</li>
-<li><b>SPCX</b> (−2.12%): No Dec 30 company news turned up. Likely driver: AI-sector selling and post-lock-up share supply; the stock remains well below its 52-week high of $225.64.</li>
-<li><b>MU</b> (−2.09%): No Dec 30 company news turned up. Likely driver: memory-chip volatility since the Dec 17 results, with worries that memory prices may be near a peak.</li>
+<li><b>ANT</b> (−5.65%): No Dec 31-specific news turned up. Recent coverage ties the stock's big swings to fading Nasdaq-100 index buying and chip-export worries; the stock fell 5.7% on a day with no company announcement found.</li>
+<li><b>VST</b> (−2.67%): No Dec 31-specific news turned up. Likely driver: Texas cutting about 11 GW from its data-center interconnection pipeline, which has kept merchant-power and data-center sentiment weak; the stock is down roughly 23% in 2026.</li>
+<li><b>MU</b> (−2.61%): No Dec 31-specific news turned up. Likely driver: continued memory-sector selling on worries about a slower DRAM price outlook and rising Chinese memory supply (CXMT), after weakness flagged in late December.</li>
+<li><b>ANET</b> (−2.24%): No Dec 31-specific news turned up. The stock pulled back the session after setting a new 52-week high on Dec 30, which looks like profit-taking rather than a company-specific event.</li>
+<li><b>ORCL</b> (−2.10%): No Dec 31-specific news turned up. The stock has been sliding through late December and is down about 41% in 2026 from its June high, so this looks like continued trend pressure rather than a new catalyst.</li>
+<li><b>SNDK</b> (−2.08%): No Dec 31-specific news turned up. Likely driver: the memory-sector sell-off, including Micron flagging NAND flash weakness and a cautious consumer-demand outlook; the stock is still up strongly in 2026.</li>
 </ul>
 </div>
 
@@ -91,57 +94,11 @@ td.sym,th.sym{text-align:left}
 <script>
 const COLS=["Symbol","Daily %","Price","Trend","YTD %","1yr %","3yr CAGR","5yr CAGR","10yr CAGR","Forward P/E","Div Yield"];
 // [sym, name, kind, dailyPct, price, 1M, 3M, 6M, YTD, 1yr, 3yr CAGR, 5yr CAGR, 10yr CAGR, fwdPE, divYield]
-const ROWS=[
-["VGT","Vanguard Information Technology","Fund",-0.53,107.50,1.41,-14.40,-8.12,14.56,13.49,21.73,14.12,22.64,null,0.44],
-["FTEC","Fidelity MSCI Information Technology","Fund",-0.53,256.11,1.20,-14.65,-8.42,14.36,13.26,21.80,14.29,22.38,null,0.44],
-["SCHD","Schwab U.S. Dividend Equity","Fund",-0.71,34.72,-1.25,7.58,10.75,30.72,29.78,15.05,9.03,12.82,null,2.98],
-["JEPQ","JPMorgan Nasdaq Equity Premium Income","Fund",-1.71,54.47,1.04,-8.32,-4.49,4.68,3.97,14.61,null,null,null,12.73],
-["SGOV","iShares 0-3 Month Treasury Bond","Fund",0.06,100.45,0.40,1.06,1.96,3.79,3.80,4.44,3.99,null,null,3.62],
-["VOO","Vanguard S&P 500","Fund",-0.89,670.85,0.01,-3.99,-1.58,8.23,7.44,16.81,10.50,14.39,null,1.10],
-["MSFT","Microsoft","Stock",-0.09,461.42,-5.29,-9.87,20.53,-3.80,-4.57,7.88,7.42,23.60,19.01,0.85],
-["NVDA","NVIDIA","Stock",-2.73,136.29,-10.52,-40.23,-30.83,-26.63,-27.04,40.35,36.05,48.47,8.19,0.71],
-["TSLA","Tesla","Stock",0.62,386.61,-6.55,8.96,-9.10,-14.04,-14.92,15.88,1.88,39.11,178.57,0],
-["AAPL","Apple","Stock",-1.08,339.68,-4.04,2.08,15.58,25.38,24.82,21.35,14.41,29.01,32.13,0.31],
-["AMZN","Amazon.com","Stock",-0.92,271.47,4.92,8.96,12.32,17.61,16.75,21.34,10.24,21.89,24.84,0],
-["AVGO","Broadcom","Stock",-1.26,392.96,21.39,12.10,6.78,14.38,13.15,53.63,45.06,39.96,12.76,0.72],
-["ANET","Arista Networks","Stock",0.23,233.26,28.07,14.57,39.99,78.03,76.13,58.23,45.36,44.08,38.45,0],
-["INTU","Intuit","Stock",-0.72,275.70,1.91,0.46,4.17,-57.79,-58.26,-23.20,-14.91,10.06,10.65,1.99],
-["GOOG","Alphabet Class C","Stock",-1.37,277.90,-4.68,-18.37,-22.24,-11.20,-11.41,25.83,14.18,21.95,17.97,0.31],
-["GOOGL","Alphabet Class A","Stock",-1.38,281.61,-4.52,-18.09,-21.92,-9.78,-10.03,26.75,14.45,21.79,18.21,0.31],
-["META","Meta Platforms","Stock",-2.43,704.53,11.31,-2.77,15.12,7.09,6.15,26.22,16.18,19.99,19.81,0.29],
-["PANW","Palo Alto Networks","Stock",4.26,529.35,31.04,33.24,50.37,187.38,183.30,53.12,41.66,38.19,107.41,0],
-["CRWD","CrowdStrike","Stock",4.89,276.00,17.33,4.25,42.87,135.52,132.11,62.91,40.07,null,166.30,0],
-["JPM","JPMorgan Chase","Stock",-0.86,308.22,-4.37,-6.37,-6.86,-2.50,-2.86,24.53,17.12,16.57,12.04,2.12],
-["VFTNX","Vanguard FTSE Social Index (Inst)","Fund",-0.88,49.77,-0.42,-5.76,-2.52,6.63,5.87,16.38,9.50,14.77,null,0.93],
-["SPCX","SpaceX Class A","Stock",-2.12,151.22,9.64,0.24,null,null,null,null,null,null,null,0],
-["TSM","Taiwan Semiconductor (ADR)","Stock",0.09,342.91,-5.85,-24.59,-22.36,14.08,15.73,50.75,25.26,31.18,14.64,1.18],
-["ASML","ASML Holding (ADR)","Stock",-0.60,1367.01,3.87,-24.45,-25.64,28.56,28.29,22.74,12.44,29.62,21.34,0.68],
-["MU","Micron Technology","Stock",-2.09,697.46,1.03,-34.49,-32.40,144.59,138.56,102.00,50.27,41.70,3.36,0.08],
-["SNDK","SanDisk","Stock",-0.79,85.84,-4.44,-60.53,-66.21,189.29,185.88,null,null,null,2.43,0],
-["MA","Mastercard","Stock",-0.87,677.26,2.03,22.99,30.05,19.40,18.05,17.36,14.19,21.40,29.21,0.59],
-["AXP","American Express","Stock",-1.34,301.47,-4.55,-0.56,-12.86,-17.59,-18.35,18.51,14.40,16.64,14.92,1.24],
-["MS","Morgan Stanley","Stock",-1.45,164.37,-4.51,-12.07,-21.51,-5.31,-6.13,24.30,14.43,17.82,12.10,2.76],
-["VST","Vistra","Stock",-3.15,142.48,12.48,3.15,-6.68,-11.16,-11.86,55.76,46.64,26.88,14.49,0.63],
-["NFLX","Netflix","Stock",-1.48,62.10,0.85,-10.75,-16.29,-33.77,-33.78,8.45,0.61,17.50,16.52,0],
-["BRK-B","Berkshire Hathaway Class B","Stock",0.06,591.26,2.98,18.74,18.31,17.63,17.38,18.35,14.61,13.76,25.92,0],
-["LLY","Eli Lilly","Stock",-0.71,1339.25,-3.95,15.88,12.68,25.37,24.78,32.83,38.32,35.70,26.32,0.59],
-["KO","Coca-Cola","Stock",-0.62,94.11,-1.36,9.94,17.11,37.99,37.68,20.20,12.92,11.93,26.63,2.24],
-["AMD","Advanced Micro Devices","Stock",-1.04,472.00,10.33,-22.84,-12.73,120.40,119.19,47.39,26.81,45.19,26.76,0],
-["ANT","Anthropic Class A","Stock",3.71,155.92,46.48,null,null,null,null,null,null,null,null,0],
-["NET","Cloudflare","Stock",6.39,422.96,27.49,21.79,71.72,114.54,111.88,71.90,26.32,null,217.89,0],
-["PLTR","Palantir Technologies","Stock",2.46,213.65,26.87,14.22,69.93,20.20,18.14,131.72,63.63,null,83.25,0],
-["SMCI","Super Micro Computer","Stock",-1.10,26.05,9.55,-36.57,-5.78,-11.00,-12.14,-2.86,42.75,24.96,3.75,0],
-["DDOG","Datadog","Stock",4.87,202.44,18.48,-26.08,-23.46,48.86,47.25,18.59,2.59,null,63.30,0],
-["ORCL","Oracle","Stock",-1.60,113.42,2.70,-17.09,-19.83,-41.03,-41.72,3.68,6.83,13.10,10.44,1.74],
-["NOW","ServiceNow","Stock",1.30,81.29,-10.35,-39.34,-23.16,-46.93,-47.29,-16.83,-8.94,18.52,16.99,0],
-["V","Visa","Stock",-0.88,443.11,3.35,23.54,26.68,27.34,26.29,20.29,16.26,19.81,25.86,0.70],
-["HPE","Hewlett Packard Enterprise","Stock",0.79,49.44,11.13,-22.34,13.18,109.04,108.61,46.11,29.02,17.14,8.27,1.38],
-["SPY","SPDR S&P 500 ETF Trust","Fund",-0.87,729.85,-0.10,-3.99,-1.57,8.22,7.42,16.74,10.44,14.32,null,1.03]
-];
-const EXP=[["VOO","Vanguard S&P 500 ETF",0.03],["VFTNX","Vanguard FTSE Social Index (Inst), mutual fund",0.03],["SCHD","Schwab U.S. Dividend Equity ETF",0.06],["FTEC","Fidelity MSCI Information Technology ETF",0.084],["SPY","SPDR S&P 500 ETF Trust",0.0945],["VGT","Vanguard Information Technology ETF",0.09],["SGOV","iShares 0-3 Month Treasury Bond ETF",0.09],["JEPQ","JPMorgan Nasdaq Equity Premium Income ETF",0.35]];
-const NA='<span class="na">N/A</span>';
+const ROWS=[["SPCX", "SpaceX Class A", "Stock", 0.89, 152.34, 10.79, 2.88, -5.96, null, null, null, null, null, null, 0.0], ["NOW", "ServiceNow", "Stock", 0.75, 81.63, -9.88, -40.74, -23.22, -46.71, -46.71, -16.71, -8.86, 18.57, 17.06, 0.0], ["TSLA", "Tesla", "Stock", 0.63, 389.99, -8.12, 10.13, -0.88, -13.28, -13.28, 16.21, 2.06, 39.24, 180.13, 0.0], ["NFLX", "Netflix", "Stock", 0.1, 62.34, 2.16, -8.12, -19.72, -33.51, -33.51, 8.59, 0.69, 17.55, 16.59, 0.0], ["SGOV", "iShares 0-3 Month Treasury Bond", "Fund", 0.06, 100.46, 0.39, 1.04, 1.93, 3.8, 3.8, 4.44, 4.0, null, null, 3.62], ["INTU", "Intuit", "Stock", -0.26, 274.99, 0.46, -2.3, 0.78, -57.9, -57.9, -23.26, -14.96, 10.03, 10.63, 2.01], ["GOOG", "Alphabet Class C", "Stock", -0.26, 277.68, -6.31, -17.03, -21.93, -11.27, -11.27, 25.79, 14.16, 21.94, 17.95, 0.32], ["GOOGL", "Alphabet Class A", "Stock", -0.28, 281.25, -6.17, -16.78, -21.75, -9.9, -9.9, 26.7, 14.43, 21.78, 18.18, 0.31], ["META", "Meta Platforms", "Stock", -0.29, 703.13, 8.6, -3.07, 20.81, 6.88, 6.88, 26.13, 16.13, 19.97, 19.77, 0.3], ["SCHD", "Schwab U.S. Dividend Equity", "Fund", -0.55, 34.52, -1.52, 6.53, 8.28, 29.97, 29.97, 14.83, 8.9, 12.76, null, 2.98], ["MS", "Morgan Stanley", "Stock", -0.55, 163.47, -6.49, -12.52, -22.7, -5.83, -5.83, 24.07, 14.31, 17.76, 12.03, 2.81], ["AMZN", "Amazon.com", "Stock", -0.67, 270.02, 2.87, 8.78, 11.27, 16.98, 16.98, 21.12, 10.13, 21.83, 24.7, 0.0], ["TSM", "Taiwan Semiconductor (ADR)", "Stock", -0.67, 339.09, -10.09, -25.93, -21.44, 12.81, 12.81, 50.18, 24.99, 31.04, 14.49, 1.19], ["JEPQ", "JPMorgan Nasdaq Equity Premium Income", "Fund", -0.7, 54.04, 0.09, -8.01, -2.67, 5.24, 5.24, 14.81, null, null, null, 12.73], ["BRK-B", "Berkshire Hathaway Class B", "Stock", -0.74, 587.01, 2.32, 17.28, 15.6, 16.78, 16.78, 18.06, 14.45, 13.67, 25.73, 0.0], ["AAPL", "Apple", "Stock", -0.78, 337.33, -3.95, 2.2, 9.48, 24.51, 24.51, 21.07, 14.25, 28.92, 31.91, 0.32], ["DDOG", "Datadog", "Stock", -0.84, 200.73, 8.58, -27.39, -22.9, 47.61, 47.61, 18.25, 2.42, null, 62.77, 0.0], ["SPY", "SPDR S&P 500 ETF Trust", "Fund", -0.85, 723.41, -1.8, -5.0, -2.31, 7.26, 7.26, 16.39, 10.24, 14.22, null, 1.03], ["VFTNX", "Vanguard FTSE Social Index (Inst)", "Fund", -0.86, 49.34, -2.02, -6.62, -3.19, 5.71, 5.71, 16.04, 9.31, 14.67, null, 0.93], ["VOO", "Vanguard S&P 500", "Fund", -0.87, 665.01, -1.81, -5.03, -2.35, 7.29, 7.29, 16.46, 10.31, 14.29, null, 1.1], ["AXP", "American Express", "Stock", -0.89, 298.79, -5.0, -0.79, -14.84, -18.33, -18.33, 18.16, 14.2, 16.54, 14.78, 1.27], ["KO", "Coca-Cola", "Stock", -0.92, 93.24, -0.79, 8.89, 12.1, 36.72, 36.72, 19.83, 12.71, 11.83, 26.39, 2.27], ["CRWD", "CrowdStrike", "Stock", -0.93, 269.57, 15.71, 1.31, 38.97, 130.03, 130.03, 61.62, 39.42, null, 162.38, 0.0], ["LLY", "Eli Lilly", "Stock", -0.93, 1326.73, -3.65, 15.52, 9.58, 24.2, 24.2, 32.41, 38.07, 35.58, 26.07, 0.6], ["JPM", "JPMorgan Chase", "Stock", -0.95, 305.29, -5.81, -7.91, -7.86, -3.43, -3.43, 24.12, 16.9, 16.47, 11.92, 2.16], ["ASML", "ASML Holding (ADR)", "Stock", -0.98, 1354.29, 1.64, -25.02, -23.26, 27.36, 27.36, 22.35, 12.23, 29.51, 21.14, 0.69], ["MSFT", "Microsoft", "Stock", -1.05, 457.31, -3.82, -10.65, 17.56, -4.66, -4.66, 7.56, 7.22, 23.49, 18.84, 0.86], ["PLTR", "Palantir Technologies", "Stock", -1.12, 210.54, 16.61, 10.79, 62.83, 18.45, 18.45, 130.55, 63.17, null, 82.05, 0.0], ["FTEC", "Fidelity MSCI Information Technology", "Fund", -1.29, 252.81, -2.06, -16.64, -7.59, 12.89, 12.89, 21.27, 14.0, 22.22, null, 0.44], ["VGT", "Vanguard Information Technology", "Fund", -1.33, 106.07, -1.93, -16.43, -7.3, 13.03, 13.03, 21.18, 13.82, 22.48, null, 0.44], ["NVDA", "NVIDIA", "Stock", -1.33, 134.85, -13.79, -41.49, -30.6, -27.41, -27.41, 39.84, 35.77, 48.32, 8.1, 0.74], ["AMD", "Advanced Micro Devices", "Stock", -1.41, 466.37, 0.58, -24.26, -9.94, 117.77, 117.77, 46.79, 26.52, 45.02, 26.44, 0.0], ["HPE", "Hewlett Packard Enterprise", "Stock", -1.52, 48.69, 4.71, -24.33, 18.82, 105.87, 105.87, 45.35, 28.63, 16.96, 8.15, 1.4], ["NET", "Cloudflare", "Stock", -1.58, 410.41, 23.43, 16.93, 69.3, 108.17, 108.17, 70.17, 25.57, null, 211.42, 0.0], ["SMCI", "Super Micro Computer", "Stock", -1.61, 25.65, 0.08, -38.81, -5.77, -12.37, -12.37, -3.37, 42.31, 24.78, 3.69, 0.0], ["PANW", "Palo Alto Networks", "Stock", -1.67, 514.17, 29.33, 29.76, 47.72, 179.14, 179.14, 51.63, 40.84, 37.8, 104.33, 0.0], ["AVGO", "Broadcom", "Stock", -1.74, 386.85, 13.37, 12.78, 7.72, 12.6, 12.6, 52.82, 44.61, 39.75, 12.56, 0.74], ["MA", "Mastercard", "Stock", -1.91, 663.6, 0.33, 20.84, 23.42, 16.99, 16.99, 16.57, 13.73, 21.16, 28.62, 0.6], ["V", "Visa", "Stock", -2.0, 434.24, 2.18, 20.9, 20.36, 24.79, 24.79, 19.48, 15.79, 19.57, 25.35, 0.72], ["SNDK", "SanDisk", "Stock", -2.08, 83.77, -10.76, -62.51, -61.6, 182.32, 182.32, null, null, null, 2.37, 0.0], ["ORCL", "Oracle", "Stock", -2.1, 111.04, 1.66, -19.28, -20.27, -42.27, -42.27, 2.95, 6.38, 12.86, 10.22, 1.8], ["ANET", "Arista Networks", "Stock", -2.24, 228.02, 16.51, 11.51, 42.52, 74.02, 74.02, 57.02, 44.71, 43.77, 37.59, 0.0], ["MU", "Micron Technology", "Stock", -2.61, 680.03, -7.03, -38.01, -30.26, 138.49, 138.49, 100.27, 49.52, 41.35, 3.27, 0.09], ["VST", "Vistra", "Stock", -2.67, 138.68, 6.02, -0.61, -7.9, -13.53, -13.53, 54.35, 45.85, 26.54, 14.1, 0.67], ["ANT", "Anthropic Class A", "Stock", -5.65, 144.7, 30.64, null, null, null, null, null, null, null, null, 0.0]];
+const EXP=[["VGT", "Vanguard Information Technology", 0.09], ["FTEC", "Fidelity MSCI Information Technology", 0.08], ["SCHD", "Schwab U.S. Dividend Equity", 0.06], ["JEPQ", "JPMorgan Nasdaq Equity Premium Income", 0.35], ["SGOV", "iShares 0-3 Month Treasury Bond", 0.09], ["VOO", "Vanguard S&P 500", 0.03], ["VFTNX", "Vanguard FTSE Social Index (Inst)", 0.03], ["SPY", "SPDR S&P 500 ETF Trust", 0.09]];
 function starFill(v){ if(v==null||Math.abs(v)<0.05) return "#8E8E93"; return v>0?"#34C759":"#FF3B30"; }
 function fmtPct(v){ return (v>0?"+":"")+v.toFixed(1)+"%"; }
+const NA='<span class="na">N/A</span>';
 function growthCell(v){ if(v==null) return '<td data-sort-value="">'+NA+'</td>'; const cls=v<0?"loss":"gain"; return '<td data-sort-value="'+v+'"><span class="'+cls+'">'+fmtPct(v)+'</span></td>'; }
 function dailyCell(v){ const cls=Math.abs(v)<0.05?"flat":(v>0?"up":"down"); return '<td data-sort-value="'+v+'"><span class="pill '+cls+'">'+(v>0?"+":"")+v.toFixed(2)+'%</span></td>'; }
 function trendCell(r){
@@ -191,13 +148,12 @@ function sortBy(ci){
  hrow.querySelectorAll("th.sortable").forEach(th=>{ th.querySelector(".arr").textContent=(Number(th.dataset.col)===ci)?(sortDir>0?"▲":"▼"):""; });
 }
 const body=document.getElementById("body");
-ROWS.slice().sort((a,b)=>b[3]-a[3]).forEach(r=>body.appendChild(buildRow(r)));
+ROWS.forEach(r=>body.appendChild(buildRow(r)));
 const ex=document.getElementById("exp");
 EXP.slice().sort((a,b)=>a[2]-b[2]).forEach(e=>{
  const tr=document.createElement("tr");
- tr.innerHTML='<td class="sym"><div class="t">'+e[0]+'</div><div class="n">'+e[1]+'</div></td><td data-sort-value="'+e[2]+'">'+e[2].toString()+'%</td>';
+ tr.innerHTML='<td class="sym"><div class="t">'+e[0]+'</div><div class="n">'+e[1]+'</div></td><td data-sort-value="'+e[2]+'">'+e[2].toFixed(2)+'%</td>';
  ex.appendChild(tr);
 });
 </script>
-
 </body></html>
